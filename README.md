@@ -69,7 +69,7 @@ wildfoxy-studios/
 │   ├── Contact.tsx      # Formulario de contacto
 │   └── Footer.tsx       # Pie de página
 ├── public/
-│   └── logo_fox_image.PNG  # Logo
+│   └── logo_fox_image.png  # Logo
 ├── package.json
 ├── tailwind.config.ts
 ├── tsconfig.json

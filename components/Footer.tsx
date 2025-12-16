@@ -13,8 +13,8 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-4">
               <div className="relative w-10 h-10">
-                <Image
-                  src="/logo_fox_image.PNG"
+                  <Image
+                    src="/logo_fox_image.png"
                   alt="WildFoxy Studios"
                   fill
                   className="object-contain"

@@ -15,7 +15,7 @@ export default function About() {
               <div className="absolute inset-4 glass rounded-2xl flex items-center justify-center">
                 <div className="relative w-48 h-48">
                   <Image
-                    src="/logo_fox_image.PNG"
+                    src="/logo_fox_image.png"
                     alt="WildFoxy Studios"
                     fill
                     className="object-contain"

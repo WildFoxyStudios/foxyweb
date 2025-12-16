@@ -23,8 +23,8 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 transition-transform group-hover:scale-110">
-              <Image
-                src="/logo_fox_image.PNG"
+                <Image
+                  src="/logo_fox_image.png"
                 alt="WildFoxy Studios Logo"
                 fill
                 className="object-contain"

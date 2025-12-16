@@ -71,8 +71,8 @@ export default function Hero() {
           <div className="relative flex justify-center lg:justify-end">
             <div className="relative w-72 h-72 sm:w-96 sm:h-96 animate-float">
               <div className="absolute inset-0 bg-fox-orange/30 rounded-full blur-3xl" />
-              <Image
-                src="/logo_fox_image.PNG"
+                <Image
+                  src="/logo_fox_image.png"
                 alt="WildFoxy Studios"
                 fill
                 className="object-contain drop-shadow-2xl relative z-10"
