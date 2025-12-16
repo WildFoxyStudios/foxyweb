@@ -14,6 +14,10 @@ export const metadata: Metadata = {
     description: 'Creamos apps innovadoras y de alta calidad para Android',
     type: 'website',
   },
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+  },
 }
 
 export default function RootLayout({
