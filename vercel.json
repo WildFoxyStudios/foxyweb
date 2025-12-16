@@ -1,3 +1,4 @@
 {
+  "$schema": "https://vercel.com/schemas/project.json",
   "framework": "nextjs"
 }
