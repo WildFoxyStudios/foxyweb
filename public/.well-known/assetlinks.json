@@ -12,5 +12,18 @@
         "38:0C:44:ED:48:21:A0:46:51:A2:AA:76:8F:D3:B3:21:A3:6B:04:EC:C6:42:71:AA:0D:03:E1:56:D8:B2:3E:7C"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wildfoxy.spin_bottle",
+      "sha256_cert_fingerprints": [
+        "EE:39:B8:78:59:58:7D:8F:BE:91:38:24:A6:54:F2:FD:11:B9:74:7A:50:D0:05:44:E5:4F:87:23:80:32:EB:86"
+      ]
+    }
   }
 ]

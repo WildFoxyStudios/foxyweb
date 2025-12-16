@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap location (helps search engines discover your sitemap)
+Sitemap: https://wildfoxy.vercel.app/sitemap.xml
