@@ -1,34 +1,102 @@
 import Image from 'next/image'
 import { Download, Star, ExternalLink } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
-const apps = [
+type AppInfo = {
+  id: string
+  name: string
+  description: string
+  icon: string
+  playStoreUrl: string
+  downloads: string
+  rating: string
+  category?: string
+  features?: string[]
+  isNew?: boolean
+}
+
+const FALLBACK_APPS: AppInfo[] = [
   {
-    id: 1,
+    id: 'com.wildfoxy.downloader',
     name: 'Foxy - Descargador Profesional',
-    description: 'Tu solución definitiva para descargar vídeos y música. Descarga en HD, 4K, convierte a MP3, navegador integrado con AdBlock y gestor de descargas potente.',
+    description:
+      'Tu solución definitiva para descargar vídeos y música. Descarga en HD, 4K, convierte a MP3, navegador integrado con AdBlock y gestor de descargas potente.',
     icon: '/logo_fox_image.png',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.wildfoxy.downloader',
-    downloads: '1K+',
-    rating: '4.5',
+    downloads: '—',
+    rating: '—',
     category: 'Herramientas',
     features: ['Descarga HD/4K', 'Convertidor MP3', 'AdBlock integrado', 'Descargas simultáneas'],
     isNew: false,
   },
-  {
-    id: 2,
-    name: 'Próximamente',
-    description: 'Estamos trabajando en nuevas aplicaciones innovadoras. ¡Mantente atento a nuestras novedades!',
-    icon: '/logo_fox_image.png',
-    playStoreUrl: '#',
-    downloads: '-',
-    rating: '-',
-    category: 'En desarrollo',
-    features: ['Innovación', 'Calidad', 'Experiencia única'],
-    isNew: true,
-  },
 ]
 
 export default function Apps() {
+  const [apps, setApps] = useState<AppInfo[]>(FALLBACK_APPS)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function loadApps() {
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await fetch('/api/apps')
+      const json = await res.json()
+      if (!res.ok || !json.ok) {
+        setError(json.error || 'Error fetching apps')
+        setLoading(false)
+        return
+      }
+
+      const results = json.results || {}
+      const parsed: AppInfo[] = Object.keys(results).map((id) => {
+        const r = results[id]
+        if (r && r.ok && r.info) {
+          const i = r.info
+          return {
+            id,
+            name: i.title || id,
+            description: i.summary || i.description || '',
+            icon: i.icon || '/logo_fox_image.png',
+            playStoreUrl: `https://play.google.com/store/apps/details?id=${id}`,
+            downloads: i.installs || '—',
+            rating: i.score ? String(i.score) : '—',
+            category: i.genre || undefined,
+            features: [],
+            isNew: false,
+          }
+        }
+        return {
+          id,
+          name: id,
+          description: '',
+          icon: '/logo_fox_image.png',
+          playStoreUrl: `https://play.google.com/store/apps/details?id=${id}`,
+          downloads: '—',
+          rating: '—',
+        }
+      })
+
+      setApps(parsed)
+    } catch (e: any) {
+      setError(String(e))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    // Fetch when component mounts if hash is #apps
+    if (typeof window !== 'undefined') {
+      if (window.location.hash === '#apps') loadApps()
+      const onHash = () => {
+        if (window.location.hash === '#apps') loadApps()
+      }
+      window.addEventListener('hashchange', onHash)
+      return () => window.removeEventListener('hashchange', onHash)
+    }
+  }, [])
+
   return (
     <section id="apps" className="relative py-24 overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-fox-orange/5 rounded-full blur-[150px]" />
@@ -44,6 +112,20 @@ export default function Apps() {
           </p>
         </div>
 
+        {/* Controls */}
+        <div className="mb-6 text-center">
+          {loading && <span className="text-sm text-gray-400">Actualizando datos desde Google Play...</span>}
+          {error && <span className="text-sm text-red-400">Error: {error}</span>}
+          {!loading && (
+            <button
+              onClick={() => loadApps()}
+              className="ml-2 px-3 py-1 bg-fox-orange text-white rounded-md text-sm"
+            >
+              Actualizar ahora
+            </button>
+          )}
+        </div>
+
         {/* Apps grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {apps.map((app) => (
@@ -56,15 +138,10 @@ export default function Apps() {
                   PRÓXIMAMENTE
                 </div>
               )}
-              
+
               <div className="flex items-start gap-4 mb-6">
                 <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-fox-darker flex-shrink-0">
-                  <Image
-                    src={app.icon}
-                    alt={app.name}
-                    fill
-                    className="object-cover"
-                  />
+                  <img src={app.icon} alt={app.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-bold text-white mb-1">{app.name}</h3>
@@ -73,15 +150,17 @@ export default function Apps() {
                       <Download className="w-4 h-4" />
                       {app.downloads}
                     </span>
-                    {app.rating !== '-' && (
+                    {app.rating !== '—' && (
                       <span className="flex items-center gap-1">
                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                         {app.rating}
                       </span>
                     )}
-                    <span className="px-2 py-0.5 bg-fox-orange/20 text-fox-orange rounded-full text-xs">
-                      {app.category}
-                    </span>
+                    {app.category && (
+                      <span className="px-2 py-0.5 bg-fox-orange/20 text-fox-orange rounded-full text-xs">
+                        {app.category}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -90,13 +169,8 @@ export default function Apps() {
 
               {/* Features */}
               <div className="flex flex-wrap gap-2 mb-6">
-                {app.features.map((feature, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 bg-white/5 text-gray-300 text-sm rounded-lg"
-                  >
-                    {feature}
-                  </span>
+                {(app.features || []).map((feature, index) => (
+                  <span key={index} className="px-3 py-1 bg-white/5 text-gray-300 text-sm rounded-lg">{feature}</span>
                 ))}
               </div>
 
