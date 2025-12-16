@@ -6,7 +6,8 @@
  *  node scripts/fetch-playinfo.js com.wildfoxy.downloader
  *  node scripts/fetch-playinfo.js com.wildfoxy.*    (busca varios ids listados abajo)
  */
-const gplay = require('google-play-scraper')
+const gplayModule = require('google-play-scraper')
+const gplay = gplayModule.default || gplayModule
 
 async function fetchInfo(packageName) {
   try {

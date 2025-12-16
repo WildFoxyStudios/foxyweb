@@ -34,7 +34,8 @@ export async function GET() {
   // import google-play-scraper dynamically
   let gplay: any
   try {
-    gplay = await import('google-play-scraper')
+    const mod = await import('google-play-scraper')
+    gplay = (mod as any).default || mod
   } catch (e) {
     return NextResponse.json({ ok: false, error: 'google-play-scraper import failed' }, { status: 500 })
   }

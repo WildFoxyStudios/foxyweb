@@ -88,9 +88,10 @@ export default function Apps() {
   }
 
   useEffect(() => {
-    // Fetch when component mounts if hash is #apps
     if (typeof window !== 'undefined') {
-      if (window.location.hash === '#apps') loadApps()
+      // Load apps on mount so icons appear immediately,
+      // also reload when navigating to `#apps`.
+      loadApps()
       const onHash = () => {
         if (window.location.hash === '#apps') loadApps()
       }

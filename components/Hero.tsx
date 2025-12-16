@@ -1,7 +1,75 @@
+"use client"
+
 import Image from 'next/image'
 import { Sparkles, Download, Smartphone } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export default function Hero() {
+  const [downloadsText, setDownloadsText] = useState<string | undefined>(undefined)
+  const [publishedCount, setPublishedCount] = useState<number>(0)
+  const [moreComingText, setMoreComingText] = useState<string>('+')
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/apps')
+        const json = await res.json()
+        const results = (json && json.results) || {}
+
+        // Count published apps and total installs (approx)
+        let totalInstalls = 0
+        let published = 0
+        let upcoming = 0
+
+        Object.keys(results).forEach((id) => {
+          const r = results[id]
+          if (r && r.ok && r.info) {
+            published += 1
+            const i = r.info
+            // Prefer minInstalls, fallback to parsing 'installs' string
+            let n = 0
+            if (typeof i.minInstalls === 'number') n = i.minInstalls
+            else if (i.installs) {
+              const digits = String(i.installs).replace(/[^0-9]/g, '')
+              n = digits ? Number(digits) : 0
+            }
+            totalInstalls += n
+            // detect upcoming via a custom flag (if present)
+            if (i.isNew) upcoming += 1
+          }
+        })
+
+        if (!mounted) return
+
+        // Format total installs compact (ej: 1K+)
+        if (totalInstalls > 0) {
+          try {
+            const formatted = new Intl.NumberFormat('es', { notation: 'compact', maximumFractionDigits: 1 }).format(totalInstalls)
+            setDownloadsText(formatted + '+')
+          } catch (e) {
+            setDownloadsText(String(totalInstalls))
+          }
+        } else {
+          setDownloadsText('—')
+        }
+
+        setPublishedCount(published)
+        setMoreComingText(upcoming > 0 ? `+${upcoming}` : '+')
+      } catch (e) {
+        if (!mounted) return
+        setDownloadsText('—')
+        setPublishedCount(0)
+        setMoreComingText('+')
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    }
+
+    loadStats()
+    return () => { mounted = false }
+  }, [])
   return (
     <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       {/* Background gradient */}
@@ -50,18 +118,18 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Stats */}
+            {/* Stats (dinámicos desde /api/apps) */}
             <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/10">
               <div>
-                <div className="text-2xl sm:text-3xl font-bold gradient-text">1K+</div>
+                <div className="text-2xl sm:text-3xl font-bold gradient-text">{String(typeof downloadsText === 'undefined' ? '—' : downloadsText)}</div>
                 <div className="text-sm text-gray-500">Descargas</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold gradient-text">1</div>
+                <div className="text-2xl sm:text-3xl font-bold gradient-text">{loading ? '—' : publishedCount}</div>
                 <div className="text-sm text-gray-500">App Publicada</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold gradient-text">+</div>
+                <div className="text-2xl sm:text-3xl font-bold gradient-text">{moreComingText}</div>
                 <div className="text-sm text-gray-500">Más en Camino</div>
               </div>
             </div>

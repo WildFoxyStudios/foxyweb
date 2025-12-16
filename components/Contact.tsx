@@ -51,8 +51,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-sm text-gray-400">Email</div>
-                  <a href="mailto:contact@wildfoxystudios.com" className="text-white hover:text-fox-orange transition-colors">
-                    contact@wildfoxystudios.com
+                  <a href="mailto:wildfoxsuport@gmail.com" className="text-white hover:text-fox-orange transition-colors">
+                    wildfoxsuport@gmail.com
                   </a>
                 </div>
               </div>
