@@ -103,7 +103,7 @@ export default function Footer() {
             © {currentYear} WildFoxy Studios. Todos los derechos reservados.
           </p>
           <p className="flex items-center gap-1 text-gray-400 text-sm">
-            Hecho con <Heart className="w-4 h-4 text-fox-orange fill-fox-orange" /> en España
+            Hecho con <Heart className="w-4 h-4 text-fox-orange fill-fox-orange" /> en italia.
           </p>
         </div>
       </div>
