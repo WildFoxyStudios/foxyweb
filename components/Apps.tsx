@@ -1,0 +1,121 @@
+import Image from 'next/image'
+import { Download, Star, ExternalLink } from 'lucide-react'
+
+const apps = [
+  {
+    id: 1,
+    name: 'Foxy - Descargador Profesional',
+    description: 'Tu solución definitiva para descargar vídeos y música. Descarga en HD, 4K, convierte a MP3, navegador integrado con AdBlock y gestor de descargas potente.',
+    icon: '/logo_fox_image.PNG',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.wildfoxy.downloader',
+    downloads: '1K+',
+    rating: '4.5',
+    category: 'Herramientas',
+    features: ['Descarga HD/4K', 'Convertidor MP3', 'AdBlock integrado', 'Descargas simultáneas'],
+    isNew: false,
+  },
+  {
+    id: 2,
+    name: 'Próximamente',
+    description: 'Estamos trabajando en nuevas aplicaciones innovadoras. ¡Mantente atento a nuestras novedades!',
+    icon: '/logo_fox_image.PNG',
+    playStoreUrl: '#',
+    downloads: '-',
+    rating: '-',
+    category: 'En desarrollo',
+    features: ['Innovación', 'Calidad', 'Experiencia única'],
+    isNew: true,
+  },
+]
+
+export default function Apps() {
+  return (
+    <section id="apps" className="relative py-24 overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-fox-orange/5 rounded-full blur-[150px]" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            Nuestras <span className="gradient-text">Aplicaciones</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Descubre las aplicaciones que hemos creado con pasión y dedicación para mejorar tu experiencia móvil.
+          </p>
+        </div>
+
+        {/* Apps grid */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {apps.map((app) => (
+            <div
+              key={app.id}
+              className="group relative glass rounded-2xl p-6 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2"
+            >
+              {app.isNew && (
+                <div className="absolute -top-3 -right-3 px-3 py-1 bg-fox-orange text-white text-xs font-bold rounded-full">
+                  PRÓXIMAMENTE
+                </div>
+              )}
+              
+              <div className="flex items-start gap-4 mb-6">
+                <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-fox-darker flex-shrink-0">
+                  <Image
+                    src={app.icon}
+                    alt={app.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-white mb-1">{app.name}</h3>
+                  <div className="flex items-center gap-4 text-sm text-gray-400">
+                    <span className="flex items-center gap-1">
+                      <Download className="w-4 h-4" />
+                      {app.downloads}
+                    </span>
+                    {app.rating !== '-' && (
+                      <span className="flex items-center gap-1">
+                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                        {app.rating}
+                      </span>
+                    )}
+                    <span className="px-2 py-0.5 bg-fox-orange/20 text-fox-orange rounded-full text-xs">
+                      {app.category}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-gray-400 mb-6">{app.description}</p>
+
+              {/* Features */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {app.features.map((feature, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1 bg-white/5 text-gray-300 text-sm rounded-lg"
+                  >
+                    {feature}
+                  </span>
+                ))}
+              </div>
+
+              {/* CTA */}
+              {!app.isNew && (
+                <a
+                  href={app.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glow inline-flex items-center gap-2 px-6 py-3 bg-fox-orange hover:bg-fox-accent text-white font-semibold rounded-xl transition-all duration-300"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Ver en Google Play
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

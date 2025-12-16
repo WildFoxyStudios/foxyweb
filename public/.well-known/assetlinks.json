@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wildfoxy.downloader",
+      "sha256_cert_fingerprints": [
+        "63:59:78:E6:CD:C8:AF:50:CC:EB:8E:53:AC:EF:08:F4:4B:69:23:E7:E6:C1:B6:92:6B:AD:FC:4D:F5:C2:8D:CF",
+        "38:0C:44:ED:48:21:A0:46:51:A2:AA:76:8F:D3:B3:21:A3:6B:04:EC:C6:42:71:AA:0D:03:E1:56:D8:B2:3E:7C"
+      ]
+    }
+  }
+]
