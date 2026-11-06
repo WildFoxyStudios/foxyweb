@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://wildfoxy.vercel.app/</loc>
+    <lastmod>2026-07-30T00:11:06.693Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wildfoxy.vercel.app/privacy</loc>
+    <lastmod>2026-07-30T00:11:06.693Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wildfoxy.vercel.app/terms</loc>
+    <lastmod>2026-07-30T00:11:06.693Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wildfoxy.vercel.app/apps/com.wildfoxy.downloader</loc>
+    <lastmod>2026-07-30T00:11:06.693Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wildfoxy.vercel.app/apps/com.wildfoxy.spin_bottle</loc>
+    <lastmod>2026-07-30T00:11:06.693Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

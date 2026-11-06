@@ -1,4 +1,4 @@
-// File: C:\Users\echev\Downloads\wilfoxpaje\app\page.tsx
+// File: E:\Mis_Apps\Mis_Apps\wilfoxpaje\app\page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
