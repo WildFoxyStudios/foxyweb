@@ -45,6 +45,7 @@ export default function Header({ locale, initialTheme }: { locale: Locale; initi
                 fill
                 className="object-contain"
                 unoptimized
+                loading="eager"
               />
             </div>
             <span className="hidden text-base font-semibold tracking-tight min-[460px]:block">

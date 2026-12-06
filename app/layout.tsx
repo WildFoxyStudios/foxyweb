@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import { cookies } from 'next/headers'
 import Header from '@/components/Header'
 import PointerHalo from '@/components/PointerHalo'
@@ -7,8 +6,6 @@ import { getLocale } from '@/lib/i18n-server'
 import { siteCopy } from '@/lib/site-copy'
 import { getTheme, themeCookie } from '@/lib/theme'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'] })
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = siteCopy[await getLocale()]
@@ -47,7 +44,7 @@ export default async function RootLayout({
   }
   return (
     <html lang={locale} data-theme={theme}>
-      <body className={inter.className}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -45,6 +45,7 @@
     min-height: 100vh;
     background: var(--site-bg);
     color: var(--site-ink);
+    font-family: system-ui, sans-serif;
   }
 
   section[id] {
@@ -72,10 +73,15 @@
   }
 
   .hero-fox {
+    position: relative;
     display: block;
     width: min(56%, 14rem);
     margin-inline: auto;
     aspect-ratio: 1;
+  }
+
+  .hero-fox[data-playing='true'] picture {
+    visibility: hidden;
   }
 
   .site-section {

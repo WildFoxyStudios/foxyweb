@@ -2,7 +2,6 @@
 
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { preload } from 'react-dom'
 
 import appsList from '@/data/apps-list.json'
 import { heroCopy } from '@/lib/catalogue-copy'
@@ -17,7 +16,7 @@ const foxPoster = '/brand/fox-poster.webp'
 
 function FoxArtwork() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  preload(foxPoster, { as: 'image', fetchPriority: 'high' })
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
@@ -27,6 +26,7 @@ function FoxArtwork() {
 
     const syncPlayback = () => {
       if (reducedMotion.matches) {
+        setPlaying(false)
         if (video.hasAttribute('src')) {
           video.removeAttribute('src')
           video.load()
@@ -51,18 +51,26 @@ function FoxArtwork() {
   }, [])
 
   return (
-    <video
-      ref={videoRef}
-      aria-hidden="true"
-      className="hero-fox h-auto object-contain"
-      poster={foxPoster}
-      width={384}
-      height={384}
-      preload="none"
-      muted
-      loop
-      playsInline
-    />
+    <div className="hero-fox" data-playing={playing}>
+      <picture>
+        <source media="(max-width: 47.99rem)" srcSet="/brand/fox-poster-mobile.webp" />
+        <img src={foxPoster} alt="" width={384} height={384} fetchPriority="high" className="h-auto w-full" />
+      </picture>
+      <video
+        ref={videoRef}
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-contain"
+        width={384}
+        height={384}
+        preload="none"
+        style={{ opacity: playing ? 1 : 0 }}
+        onPlaying={() => setPlaying(true)}
+        onError={() => setPlaying(false)}
+        muted
+        loop
+        playsInline
+      />
+    </div>
   )
 }
 
