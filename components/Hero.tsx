@@ -13,6 +13,9 @@ type PublishedApp = {
 }
 
 const foxPoster = '/brand/fox-poster.webp'
+const mobileFoxPoster = '/brand/fox-poster-mobile.webp'
+const mobileScreen = '(max-width: 47.99rem)'
+const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 function FoxArtwork({ locale }: { locale: Locale }) {
   const [playing, setPlaying] = useState(false)
@@ -20,12 +23,17 @@ function FoxArtwork({ locale }: { locale: Locale }) {
   const label = playing ? copy.pauseFox : copy.playFox
 
   return (
-    <div className="hero-fox" data-animate={playing}>
+    <div className="hero-fox">
+      <link rel="preload" as="image" href={mobileFoxPoster} media={mobileScreen} fetchPriority="high" />
+      <link rel="preload" as="image" href={foxPoster} media="(min-width: 48rem)" fetchPriority="high" />
       <picture>
-        <source media="(max-width: 47.99rem)" srcSet="/brand/fox-poster-mobile.webp" />
+        <source media={mobileScreen} srcSet={mobileFoxPoster} />
         <img src={foxPoster} alt="" width={384} height={384} fetchPriority="high" className="h-auto w-full" />
       </picture>
-      <span className="fox-eyes" aria-hidden="true" />
+      <picture className="fox-eyes" aria-hidden="true">
+        {!playing && <source media="(prefers-reduced-motion: reduce)" srcSet={transparentPixel} />}
+        <img src="/brand/fox-eyes.webp" alt="" width={180} height={66} fetchPriority="low" decoding="async" className="h-full w-full" />
+      </picture>
       <button
         type="button"
         onClick={() => setPlaying(!playing)}
