@@ -1,24 +1,27 @@
 import fs from 'fs'
 import path from 'path'
 import { NextResponse } from 'next/server'
+import { defaultLocale, matchLocale, type Locale } from '@/lib/i18n'
 
-// Simple in-memory cache to avoid hammering Play Store
-let CACHE: { ts: number; data: any } | null = null
 const TTL = 1000 * 60 * 5 // 5 minutes
+const cache = new Map<Locale, { ts: number; data: Record<string, unknown> }>()
 
-async function fetchAppInfo(appId: string, gplay: any) {
+async function fetchAppInfo(appId: string, gplay: any, locale: Locale) {
   try {
-    const info = await gplay.app({ appId })
+    const info = await gplay.app({ appId, lang: locale })
     return { ok: true, info }
   } catch (err) {
     return { ok: false, error: String(err) }
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const requestedLocale = new URL(request.url).searchParams.get('lang')
+  const locale = matchLocale(requestedLocale ?? '') ?? defaultLocale
   const now = Date.now()
-  if (CACHE && now - CACHE.ts < TTL) {
-    return NextResponse.json({ cached: true, results: CACHE.data })
+  const cached = cache.get(locale)
+  if (cached && now - cached.ts < TTL) {
+    return NextResponse.json({ ok: true, cached: true, results: cached.data })
   }
 
   // load apps list from repo
@@ -40,7 +43,7 @@ export async function GET() {
     return NextResponse.json({ ok: false, error: 'google-play-scraper import failed' }, { status: 500 })
   }
 
-  const promises = ids.map((id) => fetchAppInfo(id, (gplay as any)))
+  const promises = ids.map((id) => fetchAppInfo(id, gplay, locale))
   const settled = await Promise.all(promises)
 
   const results = ids.reduce<Record<string, any>>((acc, id, idx) => {
@@ -48,6 +51,6 @@ export async function GET() {
     return acc
   }, {})
 
-  CACHE = { ts: now, data: results }
+  cache.set(locale, { ts: now, data: results })
   return NextResponse.json({ ok: true, cached: false, results })
 }

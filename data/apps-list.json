@@ -1,4 +1,5 @@
 [
   "com.wildfoxy.downloader",
-  "com.wildfoxy.spin_bottle"
+  "com.wildfoxy.spin_bottle",
+  "com.wildfoxy.astra"
 ]

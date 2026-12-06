@@ -1,7 +1,13 @@
 import Image from 'next/image'
 import { Code, Rocket, Heart, Target } from 'lucide-react'
+import type { Locale } from '@/lib/i18n'
+import { aboutCopy } from './home-copy'
 
-export default function About() {
+const valueIcons = [Target, Code, Rocket, Heart]
+
+export default function About({ locale }: { locale: Locale }) {
+  const copy = aboutCopy[locale]
+
   return (
     <section id="nosotros" className="relative py-24 overflow-hidden">
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[400px] h-[400px] bg-fox-orange/5 rounded-full blur-[100px]" />
@@ -35,61 +41,33 @@ export default function About() {
           {/* Content side */}
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              Sobre <span className="gradient-text">Nosotros</span>
+              {copy.title[0]} <span className="gradient-text">{copy.title[1]}</span>
             </h2>
             
             <p className="text-gray-400 mb-6">
-              WildFoxy Studios es un estudio independiente de desarrollo de aplicaciones móviles 
-              enfocado en crear herramientas útiles y accesibles para todos los usuarios de Android.
+              {copy.introduction}
             </p>
             
             <p className="text-gray-400 mb-8">
-              Nuestra misión es desarrollar aplicaciones que resuelvan problemas reales del día a día, 
-              con un enfoque en la experiencia del usuario, el rendimiento y la privacidad. 
-              Creemos que la tecnología debe ser simple, potente y accesible.
+              {copy.mission}
             </p>
 
             {/* Values */}
             <div className="grid sm:grid-cols-2 gap-6">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-fox-orange/20 flex items-center justify-center flex-shrink-0">
-                  <Target className="w-5 h-5 text-fox-orange" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white mb-1">Enfocados en el Usuario</h4>
-                  <p className="text-sm text-gray-400">Cada decisión se toma pensando en ti.</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-fox-orange/20 flex items-center justify-center flex-shrink-0">
-                  <Code className="w-5 h-5 text-fox-orange" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white mb-1">Código de Calidad</h4>
-                  <p className="text-sm text-gray-400">Apps optimizadas y eficientes.</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-fox-orange/20 flex items-center justify-center flex-shrink-0">
-                  <Rocket className="w-5 h-5 text-fox-orange" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white mb-1">Innovación Constante</h4>
-                  <p className="text-sm text-gray-400">Siempre mejorando y añadiendo funciones.</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-fox-orange/20 flex items-center justify-center flex-shrink-0">
-                  <Heart className="w-5 h-5 text-fox-orange" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white mb-1">Pasión por lo que Hacemos</h4>
-                  <p className="text-sm text-gray-400">Desarrollamos con amor y dedicación.</p>
-                </div>
-              </div>
+              {copy.values.map(([title, description], index) => {
+                const Icon = valueIcons[index]
+                return (
+                  <div key={title} className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-fox-orange/20 flex items-center justify-center flex-shrink-0">
+                      <Icon aria-hidden="true" className="w-5 h-5 text-fox-orange" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-white mb-1">{title}</h3>
+                      <p className="text-sm text-gray-400">{description}</p>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>

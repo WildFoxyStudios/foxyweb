@@ -1,15 +1,15 @@
 "use client"
 
-import Image from 'next/image'
 import { Download, Star, ExternalLink } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { catalogueCopy } from '@/lib/catalogue-copy'
+import type { Locale } from '@/lib/i18n'
 
 type AppInfo = {
   id: string
   name: string
   description: string
   icon: string
-  playStoreUrl: string
   downloads: string
   rating: string
   category?: string
@@ -17,88 +17,80 @@ type AppInfo = {
   isNew?: boolean
 }
 
-const FALLBACK_APPS: AppInfo[] = [
-  {
-    id: 'com.wildfoxy.downloader',
-    name: 'Foxy - Descargador Profesional',
-    description:
-      'Tu solución definitiva para descargar vídeos y música. Descarga en HD, 4K, convierte a MP3, navegador integrado con AdBlock y gestor de descargas potente.',
-    icon: '/logo_fox_image.png',
-    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.wildfoxy.downloader',
-    downloads: '—',
-    rating: '—',
-    category: 'Herramientas',
-    features: ['Descarga HD/4K', 'Convertidor MP3', 'AdBlock integrado', 'Descargas simultáneas'],
-    isNew: false,
-  },
-]
+type StoreResult = {
+  ok: boolean
+  info?: {
+    title?: string
+    summary?: string
+    description?: string
+    icon?: string
+    installs?: string
+    score?: number
+    genre?: string
+    isNew?: boolean
+  }
+}
 
-export default function Apps() {
-  const [apps, setApps] = useState<AppInfo[]>(FALLBACK_APPS)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+const DEFAULT_ICON = '/logo_fox_image.png'
 
-  async function loadApps() {
-    setLoading(true)
-    setError(null)
+export default function Apps({ locale }: { locale: Locale }) {
+  const copy = catalogueCopy[locale]
+  const [results, setResults] = useState<{ locale: Locale; items: Record<string, StoreResult> }>()
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
+  const request = useRef<AbortController | null>(null)
+
+  const loadApps = useCallback(async () => {
+    request.current?.abort()
+    const controller = new AbortController()
+    request.current = controller
+    setStatus('loading')
+
     try {
-      const res = await fetch('/api/apps')
-      const json = await res.json()
-      if (!res.ok || !json.ok) {
-        setError(json.error || 'Error fetching apps')
-        setLoading(false)
+      const response = await fetch(`/api/apps?lang=${locale}`, { signal: controller.signal })
+      const data = await response.json()
+      if (controller.signal.aborted) return
+      if (!response.ok || !data.ok) {
+        setStatus('error')
         return
       }
 
-      const results = json.results || {}
-      const parsed: AppInfo[] = Object.keys(results).map((id) => {
-        const r = results[id]
-        if (r && r.ok && r.info) {
-          const i = r.info
-          return {
-            id,
-            name: i.title || id,
-            description: i.summary || i.description || '',
-            icon: i.icon || '/logo_fox_image.png',
-            playStoreUrl: `https://play.google.com/store/apps/details?id=${id}`,
-            downloads: i.installs || '—',
-            rating: i.score ? String(i.score) : '—',
-            category: i.genre || undefined,
-            features: [],
-            isNew: false,
-          }
-        }
-        return {
-          id,
-          name: id,
-          description: '',
-          icon: '/logo_fox_image.png',
-          playStoreUrl: `https://play.google.com/store/apps/details?id=${id}`,
-          downloads: '—',
-          rating: '—',
-        }
-      })
-
-      setApps(parsed)
-    } catch (e: any) {
-      setError(String(e))
-    } finally {
-      setLoading(false)
+      setResults({ locale, items: data.results })
+      setStatus('idle')
+    } catch {
+      if (!controller.signal.aborted) setStatus('error')
     }
-  }
+  }, [locale])
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // Load apps on mount so icons appear immediately,
-      // also reload when navigating to `#apps`.
-      loadApps()
-      const onHash = () => {
-        if (window.location.hash === '#apps') loadApps()
-      }
-      window.addEventListener('hashchange', onHash)
-      return () => window.removeEventListener('hashchange', onHash)
+    loadApps()
+    function handleHashChange() {
+      if (window.location.hash === '#apps') loadApps()
     }
-  }, [])
+    window.addEventListener('hashchange', handleHashChange)
+    return () => {
+      request.current?.abort()
+      window.removeEventListener('hashchange', handleHashChange)
+    }
+  }, [loadApps])
+
+  const storeItems = results?.locale === locale ? results.items : undefined
+  const ratingFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
+  const apps: AppInfo[] = Object.keys(storeItems ?? copy.fallback).map((id) => {
+    const storeItem = storeItems?.[id]
+    const info = storeItem?.ok ? storeItem.info : undefined
+    const fallback = copy.fallback[id]
+    return {
+      id,
+      name: info?.title || fallback?.name || id,
+      description: (info?.summary || info?.description)?.replace(/&amp;/g, '&') || fallback?.description || '',
+      icon: info?.icon || DEFAULT_ICON,
+      downloads: info?.installs || '—',
+      rating: info?.score ? ratingFormat.format(info.score) : '—',
+      category: info?.genre || fallback?.category,
+      features: info ? undefined : fallback?.features,
+      isNew: info?.isNew,
+    }
+  })
 
   return (
     <section id="apps" className="relative py-24 overflow-hidden">
@@ -108,23 +100,23 @@ export default function Apps() {
         {/* Section header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Nuestras <span className="gradient-text">Aplicaciones</span>
+            {copy.titleBefore} <span className="gradient-text">{copy.titleHighlight}</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Descubre las aplicaciones que hemos creado con pasión y dedicación para mejorar tu experiencia móvil.
+            {copy.intro}
           </p>
         </div>
 
         {/* Controls */}
         <div className="mb-6 text-center">
-          {loading && <span className="text-sm text-gray-400">Actualizando datos desde Google Play...</span>}
-          {error && <span className="text-sm text-red-400">Error: {error}</span>}
-          {!loading && (
+          {status === 'loading' && <span role="status" className="text-sm text-gray-400">{copy.loading}</span>}
+          {status === 'error' && <span role="status" className="text-sm text-red-400">{copy.error}</span>}
+          {status !== 'loading' && (
             <button
-              onClick={() => loadApps()}
+              onClick={loadApps}
               className="ml-2 px-3 py-1 bg-fox-orange text-white rounded-md text-sm"
             >
-              Actualizar ahora
+              {copy.refresh}
             </button>
           )}
         </div>
@@ -138,7 +130,7 @@ export default function Apps() {
             >
               {app.isNew && (
                 <div className="absolute -top-3 -right-3 px-3 py-1 bg-fox-orange text-white text-xs font-bold rounded-full">
-                  PRÓXIMAMENTE
+                  {copy.upcoming}
                 </div>
               )}
 
@@ -180,13 +172,13 @@ export default function Apps() {
               {/* CTA */}
               {!app.isNew && (
                 <a
-                  href={app.playStoreUrl}
+                  href={`https://play.google.com/store/apps/details?id=${app.id}&hl=${locale}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-glow inline-flex items-center gap-2 px-6 py-3 bg-fox-orange hover:bg-fox-accent text-white font-semibold rounded-xl transition-all duration-300"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  Ver en Google Play
+                  {copy.storeLink}
                 </a>
               )}
             </div>

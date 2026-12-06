@@ -1,42 +1,35 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import Header from '@/components/Header'
+import { getLocale } from '@/lib/i18n-server'
+import { siteCopy } from '@/lib/site-copy'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const metadata: Metadata = {
-  title: 'WildFoxy Studios - Desarrolladores de Apps Móviles',
-  description: 'WildFoxy Studios es un estudio de desarrollo de aplicaciones móviles. Creamos apps innovadoras y de alta calidad para Android.',
-  keywords: 'WildFoxy Studios, desarrollo apps, Android, Foxy Downloader, aplicaciones móviles',
-  authors: [{ name: 'WildFoxy Studios' }],
-  openGraph: {
-    title: 'WildFoxy Studios - Desarrolladores de Apps Móviles',
-    description: 'Creamos apps innovadoras y de alta calidad para Android',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://wildfoxy.vercel.app',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description } = siteCopy[await getLocale()]
+
+  return {
+    title,
+    description,
+    authors: [{ name: 'WildFoxy Studios' }],
+    openGraph: { title, description, type: 'website' },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
+      googleBot: { index: true, follow: true, 'max-video-preview': -1 },
     },
-  },
-  icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-  },
+    icons: { icon: '/favicon.svg', shortcut: '/favicon.svg' },
+  }
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const locale = await getLocale()
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wildfoxy.vercel.app'
   const jsonLd = {
     "@context": "https://schema.org",
@@ -49,12 +42,13 @@ export default function RootLayout({
     ]
   }
   return (
-    <html lang="es">
+    <html lang={locale}>
       <body className={inter.className}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Header locale={locale} />
         {children}
       </body>
     </html>

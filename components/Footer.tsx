@@ -1,9 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart } from 'lucide-react'
+import type { Locale } from '@/lib/i18n'
+import { navigation, siteCopy } from '@/lib/site-copy'
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
   const currentYear = new Date().getFullYear()
+  const copy = siteCopy[locale]
 
   return (
     <footer className="relative py-12 border-t border-white/10">
@@ -15,7 +17,7 @@ export default function Footer() {
               <div className="relative w-10 h-10">
                   <Image
                     src="/logo_fox_image.png"
-                  alt="WildFoxy Studios"
+                  alt=""
                   fill
                   className="object-contain"
                 />
@@ -23,40 +25,27 @@ export default function Footer() {
               <span className="text-xl font-bold gradient-text">WildFoxy Studios</span>
             </Link>
             <p className="text-gray-400 text-sm">
-              Desarrollando aplicaciones móviles innovadoras para Android.
+              {copy.description}
             </p>
           </div>
 
           {/* Links */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Navegación</h4>
+            <h4 className="font-semibold text-white mb-4">{copy.navigation}</h4>
             <ul className="space-y-2">
-              <li>
-                <Link href="#inicio" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Inicio
-                </Link>
-              </li>
-              <li>
-                <Link href="#apps" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Apps
-                </Link>
-              </li>
-              <li>
-                <Link href="#caracteristicas" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Características
-                </Link>
-              </li>
-              <li>
-                <Link href="#nosotros" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Nosotros
-                </Link>
-              </li>
+              {navigation.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
+                    {copy[label]}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Apps */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Nuestras Apps</h4>
+            <h4 className="font-semibold text-white mb-4">{copy.ourApps}</h4>
             <ul className="space-y-2">
               <li>
                 <a
@@ -69,28 +58,28 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <span className="text-gray-500 text-sm">Más apps próximamente...</span>
+                <span className="text-gray-500 text-sm">{copy.comingSoon}</span>
               </li>
             </ul>
           </div>
 
           {/* Legal */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Legal</h4>
+            <h4 className="font-semibold text-white mb-4">{copy.legal}</h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/privacy" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Política de Privacidad
+                  {copy.privacy}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Términos de Uso
+                  {copy.terms}
                 </Link>
               </li>
               <li>
-                <Link href="#contacto" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
-                  Contacto
+                <Link href="/#contacto" className="text-gray-400 hover:text-fox-orange transition-colors text-sm">
+                  {copy.contact}
                 </Link>
               </li>
             </ul>
@@ -100,11 +89,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-400 text-sm">
-            © {currentYear} WildFoxy Studios. Todos los derechos reservados.
+            © {currentYear} WildFoxy Studios. {copy.rights}
           </p>
-          <p className="flex items-center gap-1 text-gray-400 text-sm">
-            Hecho con <Heart className="w-4 h-4 text-fox-orange fill-fox-orange" /> en italia.
-          </p>
+          <p className="text-gray-400 text-sm">{copy.madeInItaly}</p>
         </div>
       </div>
     </footer>

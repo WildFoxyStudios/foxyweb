@@ -1,9 +1,12 @@
 'use client'
 
-import { Mail, MessageSquare, Send } from 'lucide-react'
+import { Mail, MessageSquare, Play, Send } from 'lucide-react'
 import { useState } from 'react'
+import type { Locale } from '@/lib/i18n'
+import { contactCopy } from './home-copy'
 
-export default function Contact() {
+export default function Contact({ locale }: { locale: Locale }) {
+  const copy = contactCopy[locale]
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -36,12 +39,11 @@ export default function Contact() {
           {/* Contact info */}
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              <span className="gradient-text">Contáctanos</span>
+              <span className="gradient-text">{copy.title}</span>
             </h2>
             
             <p className="text-gray-400 mb-8">
-              ¿Tienes alguna pregunta, sugerencia o simplemente quieres saludarnos? 
-              Nos encantaría saber de ti. Rellena el formulario y te responderemos lo antes posible.
+              {copy.introduction}
             </p>
 
             <div className="space-y-6">
@@ -50,7 +52,7 @@ export default function Contact() {
                   <Mail className="w-6 h-6 text-fox-orange" />
                 </div>
                 <div>
-                  <div className="text-sm text-gray-400">Email</div>
+                  <div className="text-sm text-gray-400">{copy.email}</div>
                   <a href="mailto:wildfoxsuport@gmail.com" className="text-white hover:text-fox-orange transition-colors">
                     wildfoxsuport@gmail.com
                   </a>
@@ -62,8 +64,8 @@ export default function Contact() {
                   <MessageSquare className="w-6 h-6 text-fox-orange" />
                 </div>
                 <div>
-                  <div className="text-sm text-gray-400">Soporte</div>
-                  <span className="text-white">Respondemos en 24-48 horas</span>
+                  <div className="text-sm text-gray-400">{copy.support}</div>
+                  <span className="text-white">{copy.replyTime}</span>
                 </div>
               </div>
             </div>
@@ -71,7 +73,7 @@ export default function Contact() {
             {/* Play Store link */}
             <div className="mt-8 p-6 glass rounded-2xl">
               <p className="text-gray-400 mb-4">
-                También puedes dejarnos una reseña en Google Play Store:
+                {copy.review}
               </p>
               <a
                 href="https://play.google.com/store/apps/details?id=com.wildfoxy.downloader"
@@ -79,11 +81,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-fox-orange hover:text-fox-accent transition-colors"
               >
-                <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
-                  alt="Google Play"
-                  className="h-10"
-                />
+                <Play aria-hidden="true" className="h-5 w-5" />
+                {copy.googlePlay}
               </a>
             </div>
           </div>
@@ -95,14 +94,14 @@ export default function Contact() {
                 <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
                   <Send className="w-8 h-8 text-green-500" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">¡Mensaje Enviado!</h3>
-                <p className="text-gray-400">Gracias por contactarnos. Te responderemos pronto.</p>
+                <h3 className="text-xl font-semibold text-white mb-2">{copy.sent}</h3>
+                <p className="text-gray-400">{copy.sentDescription}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                    Nombre
+                    {copy.name}
                   </label>
                   <input
                     type="text"
@@ -111,13 +110,13 @@ export default function Contact() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-fox-orange transition-colors"
-                    placeholder="Tu nombre"
+                    placeholder={copy.namePlaceholder}
                   />
                 </div>
 
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                    Email
+                    {copy.email}
                   </label>
                   <input
                     type="email"
@@ -126,13 +125,13 @@ export default function Contact() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-fox-orange transition-colors"
-                    placeholder="tu@email.com"
+                    placeholder={copy.emailPlaceholder}
                   />
                 </div>
 
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                    Mensaje
+                    {copy.message}
                   </label>
                   <textarea
                     id="message"
@@ -141,7 +140,7 @@ export default function Contact() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-fox-orange transition-colors resize-none"
-                    placeholder="Escribe tu mensaje aquí..."
+                    placeholder={copy.messagePlaceholder}
                   />
                 </div>
 
@@ -153,12 +152,12 @@ export default function Contact() {
                   {isSubmitting ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Enviando...
+                      {copy.sending}
                     </>
                   ) : (
                     <>
                       <Send className="w-5 h-5" />
-                      Enviar Mensaje
+                      {copy.send}
                     </>
                   )}
                 </button>

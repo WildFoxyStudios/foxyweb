@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.mts";
 
 :root {
   --fox-orange: #FF6B35;
@@ -8,23 +7,19 @@
   --fox-darker: #0F0F1A;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+@layer base {
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: linear-gradient(180deg, var(--fox-darker) 0%, var(--fox-dark) 100%);
-  color: white;
-  min-height: 100vh;
+  body {
+    background: linear-gradient(180deg, var(--fox-darker) 0%, var(--fox-dark) 100%);
+    color: white;
+    min-height: 100vh;
+  }
 }
 
 /* Custom scrollbar */

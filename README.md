@@ -71,7 +71,7 @@ wildfoxy-studios/
 ├── public/
 │   └── logo_fox_image.png  # Logo
 ├── package.json
-├── tailwind.config.ts
+├── tailwind.config.mts
 ├── tsconfig.json
 └── next.config.js
 ```
