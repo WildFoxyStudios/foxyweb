@@ -80,8 +80,27 @@
     aspect-ratio: 1;
   }
 
-  .hero-fox[data-playing='true'] picture {
-    visibility: hidden;
+  .fox-eyes {
+    position: absolute;
+    /* Coordinates of the animated crop relative to the 560 × 560 original. */
+    inset: 40.1786% auto auto 23.2143%;
+    width: 53.5714%;
+    height: 19.6429%;
+    background-size: 100% 100%;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+      linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+
+  .hero-fox[data-animate='true'] .fox-eyes {
+    background-image: url('/brand/fox-eyes.webp');
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fox-eyes {
+      background-image: url('/brand/fox-eyes.webp');
+    }
   }
 
   .site-section {

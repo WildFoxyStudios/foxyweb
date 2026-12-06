@@ -1,7 +1,7 @@
 "use client"
 
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 import appsList from '@/data/apps-list.json'
 import { heroCopy } from '@/lib/catalogue-copy'
@@ -14,62 +14,27 @@ type PublishedApp = {
 
 const foxPoster = '/brand/fox-poster.webp'
 
-function FoxArtwork() {
-  const videoRef = useRef<HTMLVideoElement>(null)
+function FoxArtwork({ locale }: { locale: Locale }) {
   const [playing, setPlaying] = useState(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    const syncPlayback = () => {
-      if (reducedMotion.matches) {
-        setPlaying(false)
-        if (video.hasAttribute('src')) {
-          video.removeAttribute('src')
-          video.load()
-        }
-        return
-      }
-
-      if (document.readyState === 'complete' && !video.hasAttribute('src') && video.canPlayType('video/webm; codecs="vp9"')) {
-        video.src = '/brand/fox.webm'
-        void video.play().catch(() => {})
-      }
-    }
-
-    syncPlayback()
-    window.addEventListener('load', syncPlayback, { once: true })
-    reducedMotion.addEventListener('change', syncPlayback)
-
-    return () => {
-      window.removeEventListener('load', syncPlayback)
-      reducedMotion.removeEventListener('change', syncPlayback)
-    }
-  }, [])
+  const copy = heroCopy[locale]
+  const label = playing ? copy.pauseFox : copy.playFox
 
   return (
-    <div className="hero-fox" data-playing={playing}>
+    <div className="hero-fox" data-animate={playing}>
       <picture>
         <source media="(max-width: 47.99rem)" srcSet="/brand/fox-poster-mobile.webp" />
         <img src={foxPoster} alt="" width={384} height={384} fetchPriority="high" className="h-auto w-full" />
       </picture>
-      <video
-        ref={videoRef}
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-contain"
-        width={384}
-        height={384}
-        preload="none"
-        style={{ opacity: playing ? 1 : 0 }}
-        onPlaying={() => setPlaying(true)}
-        onError={() => setPlaying(false)}
-        muted
-        loop
-        playsInline
-      />
+      <span className="fox-eyes" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={() => setPlaying(!playing)}
+        aria-label={label}
+        title={label}
+        className="absolute bottom-0 right-0 hidden h-11 w-11 place-items-center rounded-md border border-[var(--site-line)] bg-site-panel text-site-accent motion-reduce:grid"
+      >
+        {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+      </button>
     </div>
   )
 }
@@ -145,7 +110,7 @@ export default function Hero({ locale }: { locale: Locale }) {
         </dl>
       </div>
 
-      <FoxArtwork />
+      <FoxArtwork locale={locale} />
     </section>
   )
 }
