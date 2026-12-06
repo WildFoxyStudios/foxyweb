@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import appsList from '@/data/apps-list.json'
@@ -15,13 +15,8 @@ type PublishedApp = {
 const foxPoster = '/brand/fox-poster.webp'
 const mobileFoxPoster = '/brand/fox-poster-mobile.webp'
 const mobileScreen = '(max-width: 47.99rem)'
-const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
-function FoxArtwork({ locale }: { locale: Locale }) {
-  const [playing, setPlaying] = useState(false)
-  const copy = heroCopy[locale]
-  const label = playing ? copy.pauseFox : copy.playFox
-
+function FoxArtwork() {
   return (
     <div className="hero-fox">
       <link rel="preload" as="image" href={mobileFoxPoster} media={mobileScreen} fetchPriority="high" />
@@ -30,19 +25,15 @@ function FoxArtwork({ locale }: { locale: Locale }) {
         <source media={mobileScreen} srcSet={mobileFoxPoster} />
         <img src={foxPoster} alt="" width={384} height={384} fetchPriority="high" className="h-auto w-full" />
       </picture>
-      <picture className="fox-eyes" aria-hidden="true">
-        {!playing && <source media="(prefers-reduced-motion: reduce)" srcSet={transparentPixel} />}
-        <img src="/brand/fox-eyes.webp" alt="" width={180} height={66} fetchPriority="low" decoding="async" className="h-full w-full" />
-      </picture>
-      <button
-        type="button"
-        onClick={() => setPlaying(!playing)}
-        aria-label={label}
-        title={label}
-        className="absolute bottom-0 right-0 hidden h-11 w-11 place-items-center rounded-md border border-[var(--site-line)] bg-site-panel text-site-accent motion-reduce:grid"
-      >
-        {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-      </button>
+      <img
+        src="/brand/fox-eyes.webp"
+        alt=""
+        width={180}
+        height={66}
+        fetchPriority="low"
+        decoding="async"
+        className="fox-eyes"
+      />
     </div>
   )
 }
@@ -118,7 +109,7 @@ export default function Hero({ locale }: { locale: Locale }) {
         </dl>
       </div>
 
-      <FoxArtwork locale={locale} />
+      <FoxArtwork />
     </section>
   )
 }

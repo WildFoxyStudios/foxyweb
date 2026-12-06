@@ -3,8 +3,6 @@ import type { Locale } from './i18n'
 type HeroCopy = {
   description: string
   appsLink: string
-  playFox: string
-  pauseFox: string
   downloads: string
   published: string
 }
@@ -13,48 +11,36 @@ export const heroCopy: Record<Locale, HeroCopy> = {
   en: {
     description: 'Android apps and websites, from a private video downloader to an online classifieds marketplace.',
     appsLink: 'Browse apps',
-    playFox: 'Play the fox animation',
-    pauseFox: 'Stop the fox animation',
     downloads: 'Downloads',
     published: 'Published apps',
   },
   fr: {
     description: 'Des applications Android et des sites web, du téléchargeur de vidéos au site de petites annonces.',
     appsLink: 'Voir les apps',
-    playFox: 'Animer le renard',
-    pauseFox: 'Arrêter l’animation du renard',
     downloads: 'Téléchargements',
     published: 'Applications publiées',
   },
   de: {
     description: 'Android-Apps und Websites, vom Video-Downloader bis zum Kleinanzeigenportal.',
     appsLink: 'Apps ansehen',
-    playFox: 'Fuchsanimation abspielen',
-    pauseFox: 'Fuchsanimation anhalten',
     downloads: 'Downloads',
     published: 'Veröffentlichte Apps',
   },
   it: {
     description: 'App Android e siti web, dal downloader di video alla piattaforma di annunci.',
     appsLink: 'Vedi le app',
-    playFox: 'Avvia l’animazione della volpe',
-    pauseFox: 'Ferma l’animazione della volpe',
     downloads: 'Download',
     published: 'App pubblicate',
   },
   pt: {
     description: 'Apps Android e sites, do app para baixar vídeos à plataforma de classificados.',
     appsLink: 'Ver apps',
-    playFox: 'Reproduzir a animação da raposa',
-    pauseFox: 'Parar a animação da raposa',
     downloads: 'Downloads',
     published: 'Apps publicados',
   },
   es: {
     description: 'Apps Android y proyectos web, desde un descargador de vídeos hasta una plataforma de anuncios clasificados.',
     appsLink: 'Ver apps',
-    playFox: 'Reproducir la animación del zorro',
-    pauseFox: 'Detener la animación del zorro',
     downloads: 'Descargas',
     published: 'Apps publicadas',
   },
