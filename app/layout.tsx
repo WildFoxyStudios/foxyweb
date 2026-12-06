@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { cookies } from 'next/headers'
 import Header from '@/components/Header'
+import PointerHalo from '@/components/PointerHalo'
 import { getLocale } from '@/lib/i18n-server'
 import { siteCopy } from '@/lib/site-copy'
+import { getTheme, themeCookie } from '@/lib/theme'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -29,7 +32,8 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const locale = await getLocale()
+  const [locale, cookieStore] = await Promise.all([getLocale(), cookies()])
+  const theme = getTheme(cookieStore.get(themeCookie)?.value)
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wildfoxy.vercel.app'
   const jsonLd = {
     "@context": "https://schema.org",
@@ -42,13 +46,14 @@ export default async function RootLayout({
     ]
   }
   return (
-    <html lang={locale}>
+    <html lang={locale} data-theme={theme}>
       <body className={inter.className}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header locale={locale} />
+        <PointerHalo />
+        <Header locale={locale} initialTheme={theme} />
         {children}
       </body>
     </html>

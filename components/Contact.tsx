@@ -1,171 +1,19 @@
-'use client'
-
-import { Mail, MessageSquare, Play, Send } from 'lucide-react'
-import { useState } from 'react'
+import { Mail } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
 import { contactCopy } from './home-copy'
 
 export default function Contact({ locale }: { locale: Locale }) {
   const copy = contactCopy[locale]
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    
-    // Simular envío del formulario
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    setIsSubmitting(false)
-    setSubmitted(true)
-    setFormData({ name: '', email: '', message: '' })
-    
-    // Reset submitted state after 5 seconds
-    setTimeout(() => setSubmitted(false), 5000)
-  }
 
   return (
-    <section id="contacto" className="relative py-24 overflow-hidden">
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-fox-orange/5 rounded-full blur-[150px]" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact info */}
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              <span className="gradient-text">{copy.title}</span>
-            </h2>
-            
-            <p className="text-gray-400 mb-8">
-              {copy.introduction}
-            </p>
-
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-fox-orange/20 flex items-center justify-center">
-                  <Mail className="w-6 h-6 text-fox-orange" />
-                </div>
-                <div>
-                  <div className="text-sm text-gray-400">{copy.email}</div>
-                  <a href="mailto:wildfoxsuport@gmail.com" className="text-white hover:text-fox-orange transition-colors">
-                    wildfoxsuport@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-fox-orange/20 flex items-center justify-center">
-                  <MessageSquare className="w-6 h-6 text-fox-orange" />
-                </div>
-                <div>
-                  <div className="text-sm text-gray-400">{copy.support}</div>
-                  <span className="text-white">{copy.replyTime}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Play Store link */}
-            <div className="mt-8 p-6 glass rounded-2xl">
-              <p className="text-gray-400 mb-4">
-                {copy.review}
-              </p>
-              <a
-                href="https://play.google.com/store/apps/details?id=com.wildfoxy.downloader"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-fox-orange hover:text-fox-accent transition-colors"
-              >
-                <Play aria-hidden="true" className="h-5 w-5" />
-                {copy.googlePlay}
-              </a>
-            </div>
-          </div>
-
-          {/* Contact form */}
-          <div className="glass rounded-2xl p-8">
-            {submitted ? (
-              <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
-                  <Send className="w-8 h-8 text-green-500" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-2">{copy.sent}</h3>
-                <p className="text-gray-400">{copy.sentDescription}</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                    {copy.name}
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-fox-orange transition-colors"
-                    placeholder={copy.namePlaceholder}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                    {copy.email}
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-fox-orange transition-colors"
-                    placeholder={copy.emailPlaceholder}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                    {copy.message}
-                  </label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-fox-orange transition-colors resize-none"
-                    placeholder={copy.messagePlaceholder}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn-glow w-full flex items-center justify-center gap-2 px-6 py-4 bg-fox-orange hover:bg-fox-accent text-white font-semibold rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      {copy.sending}
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5" />
-                      {copy.send}
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </div>
+    <section id="contacto" aria-labelledby="contact-title" className="site-shell site-section">
+      <h2 id="contact-title" className="section-heading">{copy.title}</h2>
+      <p className="section-intro mt-3">{copy.introduction}</p>
+      <a href="mailto:wildfoxsuport@gmail.com" className="action-link mt-3 break-all">
+        <Mail aria-hidden="true" size={18} className="shrink-0" />
+        wildfoxsuport@gmail.com
+      </a>
+      <p className="mt-1 text-sm text-site-muted">{copy.replyTime}</p>
     </section>
   )
 }

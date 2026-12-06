@@ -1,62 +1,48 @@
 import type { Locale } from './i18n'
 
 type HeroCopy = {
-  badge: string
   description: string
   appsLink: string
   downloads: string
   published: string
-  upcoming: string
 }
 
 export const heroCopy: Record<Locale, HeroCopy> = {
   en: {
-    badge: 'Android app developers',
-    description: 'We build innovative, high-quality mobile apps. Our goal is to create useful tools that improve your digital experience.',
-    appsLink: 'Explore our apps',
+    description: 'Android apps and websites, from a private video downloader to an online classifieds marketplace.',
+    appsLink: 'Browse apps',
     downloads: 'Downloads',
     published: 'Published apps',
-    upcoming: 'More on the way',
   },
   fr: {
-    badge: 'Développeurs d’applications Android',
-    description: 'Nous créons des applications mobiles innovantes et de qualité. Notre objectif est de proposer des outils utiles pour améliorer votre expérience numérique.',
-    appsLink: 'Découvrir nos applications',
+    description: 'Des applications Android et des sites web, du téléchargeur de vidéos au site de petites annonces.',
+    appsLink: 'Voir les apps',
     downloads: 'Téléchargements',
     published: 'Applications publiées',
-    upcoming: 'D’autres à venir',
   },
   de: {
-    badge: 'Android-App-Entwickler',
-    description: 'Wir entwickeln innovative, hochwertige mobile Apps. Unser Ziel sind nützliche Werkzeuge, die deinen digitalen Alltag verbessern.',
-    appsLink: 'Unsere Apps entdecken',
+    description: 'Android-Apps und Websites, vom Video-Downloader bis zum Kleinanzeigenportal.',
+    appsLink: 'Apps ansehen',
     downloads: 'Downloads',
     published: 'Veröffentlichte Apps',
-    upcoming: 'Weitere in Planung',
   },
   it: {
-    badge: 'Sviluppatori di app Android',
-    description: 'Creiamo app mobili innovative e di qualità. Il nostro obiettivo è offrire strumenti utili per migliorare la tua esperienza digitale.',
-    appsLink: 'Scopri le nostre app',
+    description: 'App Android e siti web, dal downloader di video alla piattaforma di annunci.',
+    appsLink: 'Vedi le app',
     downloads: 'Download',
     published: 'App pubblicate',
-    upcoming: 'Altre in arrivo',
   },
   pt: {
-    badge: 'Desenvolvedores de apps Android',
-    description: 'Criamos apps móveis inovadores e de alta qualidade. Nosso objetivo é oferecer ferramentas úteis para melhorar sua experiência digital.',
-    appsLink: 'Conheça nossos apps',
+    description: 'Apps Android e sites, do app para baixar vídeos à plataforma de classificados.',
+    appsLink: 'Ver apps',
     downloads: 'Downloads',
     published: 'Apps publicados',
-    upcoming: 'Mais a caminho',
   },
   es: {
-    badge: 'Desarrolladores de apps Android',
-    description: 'Creamos aplicaciones móviles innovadoras y de alta calidad. Nuestro objetivo es ofrecer herramientas útiles que mejoren tu experiencia digital.',
-    appsLink: 'Descubre nuestras apps',
+    description: 'Apps Android y proyectos web, desde un descargador de vídeos hasta una plataforma de anuncios clasificados.',
+    appsLink: 'Ver apps',
     downloads: 'Descargas',
     published: 'Apps publicadas',
-    upcoming: 'Más en camino',
   },
 }
 

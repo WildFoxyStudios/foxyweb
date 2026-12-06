@@ -1,6 +1,7 @@
 "use client"
 
-import { Download, Star, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, Download, Star } from 'lucide-react'
+import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { catalogueCopy } from '@/lib/catalogue-copy'
 import type { Locale } from '@/lib/i18n'
@@ -10,8 +11,8 @@ type AppInfo = {
   name: string
   description: string
   icon: string
-  downloads: string
-  rating: string
+  downloads?: string
+  rating?: string
   category?: string
   features?: string[]
   isNew?: boolean
@@ -31,13 +32,19 @@ type StoreResult = {
   }
 }
 
-const DEFAULT_ICON = '/logo_fox_image.png'
+const DEFAULT_ICON = '/brand/logo.webp'
+const catalogueIcons: Record<string, string> = {
+  'com.wildfoxy.downloader': '/catalogue/com.wildfoxy.downloader.webp',
+  'com.wildfoxy.spin_bottle': '/catalogue/com.wildfoxy.spin_bottle.webp',
+  'com.wildfoxy.astra': '/catalogue/com.wildfoxy.astra.webp',
+}
 
 export default function Apps({ locale }: { locale: Locale }) {
   const copy = catalogueCopy[locale]
   const [results, setResults] = useState<{ locale: Locale; items: Record<string, StoreResult> }>()
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const request = useRef<AbortController | null>(null)
+  const section = useRef<HTMLElement | null>(null)
 
   const loadApps = useCallback(async () => {
     request.current?.abort()
@@ -62,12 +69,26 @@ export default function Apps({ locale }: { locale: Locale }) {
   }, [locale])
 
   useEffect(() => {
-    loadApps()
+    const catalogue = section.current
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect()
+        loadApps()
+      }
+    }, { rootMargin: '240px' })
+
     function handleHashChange() {
-      if (window.location.hash === '#apps') loadApps()
+      if (window.location.hash === '#apps') {
+        observer.disconnect()
+        loadApps()
+      }
     }
+
+    if (window.location.hash === '#apps') handleHashChange()
+    else if (catalogue) observer.observe(catalogue)
     window.addEventListener('hashchange', handleHashChange)
     return () => {
+      observer.disconnect()
       request.current?.abort()
       window.removeEventListener('hashchange', handleHashChange)
     }
@@ -83,9 +104,9 @@ export default function Apps({ locale }: { locale: Locale }) {
       id,
       name: info?.title || fallback?.name || id,
       description: (info?.summary || info?.description)?.replace(/&amp;/g, '&') || fallback?.description || '',
-      icon: info?.icon || DEFAULT_ICON,
-      downloads: info?.installs || '—',
-      rating: info?.score ? ratingFormat.format(info.score) : '—',
+      icon: catalogueIcons[id] || (info?.icon?.startsWith('https://play-lh.googleusercontent.com/') ? info.icon : DEFAULT_ICON),
+      downloads: info?.installs,
+      rating: info?.score ? ratingFormat.format(info.score) : undefined,
       category: info?.genre || fallback?.category,
       features: info ? undefined : fallback?.features,
       isNew: info?.isNew,
@@ -93,97 +114,73 @@ export default function Apps({ locale }: { locale: Locale }) {
   })
 
   return (
-    <section id="apps" className="relative py-24 overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-fox-orange/5 rounded-full blur-[150px]" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            {copy.titleBefore} <span className="gradient-text">{copy.titleHighlight}</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            {copy.intro}
-          </p>
+    <section ref={section} id="apps" aria-labelledby="apps-title" className="site-shell site-section">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <h2 id="apps-title" className="section-heading">{copy.titleBefore} {copy.titleHighlight}</h2>
+          <p className="section-intro mt-3">{copy.intro}</p>
         </div>
-
-        {/* Controls */}
-        <div className="mb-6 text-center">
-          {status === 'loading' && <span role="status" className="text-sm text-gray-400">{copy.loading}</span>}
-          {status === 'error' && <span role="status" className="text-sm text-red-400">{copy.error}</span>}
+        <div className="flex min-h-11 flex-wrap items-center gap-x-4 text-sm">
+          {status === 'loading' && <span role="status" className="text-site-muted">{copy.loading}</span>}
+          {status === 'error' && <span role="status" className="text-site-error">{copy.error}</span>}
           {status !== 'loading' && (
-            <button
-              onClick={loadApps}
-              className="ml-2 px-3 py-1 bg-fox-orange text-white rounded-md text-sm"
-            >
+            <button type="button" onClick={loadApps} className="action-link">
               {copy.refresh}
             </button>
           )}
         </div>
+      </div>
 
-        {/* Apps grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {apps.map((app) => (
-            <div
-              key={app.id}
-              className="group relative glass rounded-2xl p-6 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2"
-            >
-              {app.isNew && (
-                <div className="absolute -top-3 -right-3 px-3 py-1 bg-fox-orange text-white text-xs font-bold rounded-full">
-                  {copy.upcoming}
-                </div>
-              )}
-
-              <div className="flex items-start gap-4 mb-6">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-fox-darker flex-shrink-0">
-                  <img src={app.icon} alt={app.name} className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-white mb-1">{app.name}</h3>
-                  <div className="flex items-center gap-4 text-sm text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <Download className="w-4 h-4" />
-                      {app.downloads}
-                    </span>
-                    {app.rating !== '—' && (
-                      <span className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                        {app.rating}
-                      </span>
-                    )}
-                    {app.category && (
-                      <span className="px-2 py-0.5 bg-fox-orange/20 text-fox-orange rounded-full text-xs">
-                        {app.category}
-                      </span>
-                    )}
-                  </div>
-                </div>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {apps.map((app) => (
+          <article key={app.id} className="work-card">
+            <div className="flex w-full items-center gap-3">
+              <Image src={app.icon} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg bg-site-icon-bg object-cover" unoptimized={app.icon.startsWith('/')} />
+              <div className="min-w-0">
+                <h3 className="break-words text-lg font-semibold leading-tight">{app.name}</h3>
+                {app.category && <p className="mt-1 text-sm text-site-muted">{app.category}</p>}
               </div>
+            </div>
 
-              <p className="text-gray-400 mb-6">{app.description}</p>
-
-              {/* Features */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                {(app.features || []).map((feature, index) => (
-                  <span key={index} className="px-3 py-1 bg-white/5 text-gray-300 text-sm rounded-lg">{feature}</span>
-                ))}
+            <p className="mt-4 text-sm leading-relaxed text-site-secondary">{app.description}</p>
+            {(app.downloads || app.rating) && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-site-muted">
+                {app.downloads && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Download aria-hidden="true" size={15} />
+                    {app.downloads}
+                  </span>
+                )}
+                {app.rating && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Star aria-hidden="true" size={15} />
+                    {app.rating}
+                  </span>
+                )}
               </div>
+            )}
+            {app.features?.length ? (
+              <p className="mt-3 text-sm text-site-muted">{app.features.join(' · ')}</p>
+            ) : null}
 
-              {/* CTA */}
-              {!app.isNew && (
+            <div className="mt-auto pt-3">
+              {app.isNew ? (
+                <p className="text-sm text-site-muted">{copy.upcoming}</p>
+              ) : (
                 <a
                   href={`https://play.google.com/store/apps/details?id=${app.id}&hl=${locale}`}
+                  aria-label={`${copy.storeLink} · ${app.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glow inline-flex items-center gap-2 px-6 py-3 bg-fox-orange hover:bg-fox-accent text-white font-semibold rounded-xl transition-all duration-300"
+                  className="action-link text-sm"
                 >
-                  <ExternalLink className="w-4 h-4" />
                   {copy.storeLink}
+                  <ArrowUpRight aria-hidden="true" size={16} />
                 </a>
               )}
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   )

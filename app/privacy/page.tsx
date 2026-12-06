@@ -96,23 +96,23 @@ export default async function PrivacyPage() {
   return (
     <main className="max-w-4xl mx-auto py-20 px-4">
       <h1 className="text-3xl font-bold mb-6">{copy.title}</h1>
-      <p className="mb-4 text-gray-400">{copy.introduction}</p>
+      <p className="mb-4 text-site-muted">{copy.introduction}</p>
 
       {copy.sections.map(([title, body], index) => (
         <section key={title}>
           <h2 className="text-xl font-semibold mt-6 mb-2">{index + 1}. {title}</h2>
-          <p className="text-gray-400 mb-4">{body}</p>
+          <p className="text-site-muted mb-4">{body}</p>
         </section>
       ))}
 
       <section>
         <h2 className="text-xl font-semibold mt-6 mb-2">4. {copy.contact}</h2>
-        <p className="text-gray-400 mb-8">
-          {copy.emailIntro} <a href="mailto:wildfoxsuport@gmail.com" className="text-fox-orange">wildfoxsuport@gmail.com</a>.
+        <p className="text-site-muted mb-8">
+          {copy.emailIntro} <a href="mailto:wildfoxsuport@gmail.com" className="text-site-accent underline">wildfoxsuport@gmail.com</a>.
         </p>
       </section>
 
-      <p className="text-sm text-gray-500">{copy.updated} · <time dateTime="2025-12-16">{lastUpdated}</time></p>
+      <p className="text-sm text-site-muted">{copy.updated} · <time dateTime="2025-12-16">{lastUpdated}</time></p>
     </main>
   )
 }

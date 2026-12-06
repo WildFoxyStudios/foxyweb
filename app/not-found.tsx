@@ -8,7 +8,7 @@ export default async function NotFound() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-24">
       <h1 className="mb-6 text-3xl font-bold">{copy.notFound}</h1>
-      <Link href="/" className="text-fox-orange underline">{copy.backHome}</Link>
+      <Link href="/" className="text-site-accent underline">{copy.backHome}</Link>
     </main>
   )
 }

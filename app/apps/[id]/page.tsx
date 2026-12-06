@@ -100,11 +100,11 @@ export default async function Page({ params }: Props) {
         <dd>{id}</dd>
       </dl>
       <p className="mt-4">
-        <a href={`https://play.google.com/store/apps/details?id=${id}`} className="text-fox-orange underline">
+        <a href={`https://play.google.com/store/apps/details?id=${id}`} className="text-site-accent underline">
           {copy.open}
         </a>
       </p>
-      <p className="mt-6 text-sm text-gray-400">{copy.note}</p>
+      <p className="mt-6 text-sm text-site-muted">{copy.note}</p>
     </main>
   )
 }
