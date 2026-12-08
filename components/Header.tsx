@@ -2,8 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
-import { Globe, Menu, Moon, Sun, X } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { localeCookie, localeNames, type Locale } from '@/lib/i18n'
 import { navigation, siteCopy } from '@/lib/site-copy'
 import { themeCookie, type Theme } from '@/lib/theme'
@@ -16,10 +17,26 @@ function savePreference(key: string, value: string) {
 export default function Header({ locale, initialTheme }: { locale: Locale; initialTheme: Theme }) {
   const [isOpen, setIsOpen] = useState(false)
   const [theme, setTheme] = useState(initialTheme)
+  const pathname = usePathname()
   const copy = siteCopy[locale]
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
   const themeLabel = nextTheme === 'light' ? copy.lightTheme : copy.darkTheme
   const ThemeIcon = nextTheme === 'light' ? Sun : Moon
+
+  useEffect(() => {
+    if (!isOpen) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 80rem)')
+    const closeOnDesktop = () => desktop.matches && setIsOpen(false)
+    window.addEventListener('keydown', close)
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => {
+      window.removeEventListener('keydown', close)
+      desktop.removeEventListener('change', closeOnDesktop)
+    }
+  }, [isOpen])
 
   function changeLanguage(language: string) {
     savePreference(localeCookie, language)
@@ -33,7 +50,7 @@ export default function Header({ locale, initialTheme }: { locale: Locale; initi
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--site-line)] bg-[var(--site-bg)]">
+    <header className="site-header fixed inset-x-0 top-0 z-50">
       <nav className="site-shell">
         <div className="flex h-16 items-center justify-between gap-3">
           {/* Logo */}
@@ -54,38 +71,48 @@ export default function Header({ locale, initialTheme }: { locale: Locale; initi
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-5 xl:flex">
-            {navigation.map(([href, label]) => (
-              <Link
-                key={href}
-                href={href}
-                className="text-sm font-medium text-site-secondary hover:text-site-accent"
-              >
-                {copy[label]}
-              </Link>
-            ))}
+          <div className="hidden items-center gap-4 xl:flex 2xl:gap-5">
+            {navigation.map(([href, label]) => {
+              const active = href === '/cv' && pathname === '/cv'
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={active ? 'nav-link text-sm font-semibold !text-site-accent' : 'nav-link text-sm font-medium'}
+                >
+                  {copy[label]}
+                </Link>
+              )
+            })}
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="flex items-center gap-1.5 rounded-md border border-[var(--site-line)] px-2 text-site-secondary">
-              <Globe aria-hidden="true" className="h-4 w-4" />
-              <span className="sr-only">{copy.language}</span>
+            <div className="lang-select">
+              <Globe aria-hidden="true" className="lang-select-icon" />
+              <span className="lang-select-value" aria-hidden="true">
+                <span className="lang-select-long">{localeNames[locale]}</span>
+                <span className="lang-select-short">{locale.toUpperCase()}</span>
+              </span>
               <select
+                aria-label={copy.language}
+                title={copy.language}
                 value={locale}
                 onChange={(event) => changeLanguage(event.currentTarget.value)}
-                className="min-h-10 rounded-sm bg-[var(--site-bg)] pr-1 text-sm"
               >
                 {Object.entries(localeNames).map(([code, name]) => (
                   <option key={code} value={code} lang={code}>{name}</option>
                 ))}
               </select>
-            </label>
+              <ChevronDown aria-hidden="true" className="lang-select-chevron" />
+            </div>
             <button
               type="button"
               onClick={changeTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[var(--site-line)] text-site-muted transition-colors hover:bg-site-panel hover:text-site-accent"
+              data-magnetic
+              className="icon-button"
             >
               <ThemeIcon size={18} aria-hidden="true" />
             </button>
@@ -95,21 +122,21 @@ export default function Header({ locale, initialTheme }: { locale: Locale; initi
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-site-secondary hover:text-site-accent xl:hidden"
+              className="icon-button xl:hidden"
             >
-              {isOpen ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
+              {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        <div id="mobile-navigation" hidden={!isOpen} className="border-t border-[var(--site-line)] py-3 xl:hidden">
+        <div id="mobile-navigation" hidden={!isOpen} className="border-t border-[var(--site-line)] py-2 xl:hidden">
           {navigation.map(([href, label]) => (
             <Link
               key={href}
               href={href}
               onClick={() => setIsOpen(false)}
-              className="block py-2.5 text-site-secondary hover:text-site-accent"
+              className="nav-link flex min-h-11 items-center"
             >
               {copy[label]}
             </Link>

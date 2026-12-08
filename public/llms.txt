@@ -1,0 +1,31 @@
+# Sandy Javier Echevarria Montenegro — Software Engineer (Backend, Systems, Full-Stack & AI)
+
+> Computer Science graduate and Software Engineer with 9+ years of experience building scalable backend services, modern web platforms, cross-platform mobile apps, and AI solutions. Founder of WildFoxy Studios. Based in Mede, Lombardy, Italy (EU / CET) — available for remote worldwide & EU roles, B2B contracts, and technical consulting.
+
+## Contact & Profiles
+- [Portfolio & Interactive CV](https://tudominio.com): Interactive web portfolio and curriculum vitae.
+- [Downloadable CV (PDF)](https://tudominio.com): Full resume in PDF format.
+- [Email Contact](mailto:wildfoxsuport@gmail.com): Direct email for inquiries and B2B contracts.
+- [LinkedIn Profile](https://www.linkedin.com/in/javier-echevarria-57690639b): Professional network and experience history.
+- [GitHub Profile](https://github.com/WildFoxyStudios): Open-source repositories and code samples.
+- [Google Play Developer Page](https://play.google.com/store/apps/dev?id=7871941826580712309): Published Android applications.
+
+## Core Technical Stack
+- **Backend & Systems:** Python, Rust, Django, Flask, Node.js, Go, REST APIs, Celery, .NET Core, C#, Laravel
+- **Modern Web & Frontend:** TypeScript, JavaScript (ES6+), Next.js, React, Svelte, SvelteKit, Tailwind CSS, Vue.js, Angular, HTML5, CSS3
+- **AI, ML & Data:** OpenAI / LLMs, Machine Learning, Deep Learning, PyTorch, TensorFlow, Keras, scikit-learn, Transformers, OpenCV, OCR, NLTK, NumPy, Pandas
+- **Mobile:** Flutter, Dart, Android (Google Play), PWA
+- **Databases:** PostgreSQL, MongoDB, MySQL, SQL Server, Firebase, Firestore
+- **Cloud & DevOps:** AWS, Google Cloud Run, Docker, Vercel, Linux, Git
+
+## Recent Experience Highlights
+- **Software Engineer · ServiceFax (United States, Remote):** Python/Django backend services, REST APIs, Celery async pipelines, Cloud Run, AWS, OpenAI risk reporting.
+- **Software Engineer · KODS.ai (Mexico, Remote):** Python/Flask freight monitoring services, MongoDB data modeling, AWS, WhatsApp, Banxico & OpenAI integrations.
+- **Software Engineer · Inergis (Málaga, Spain):** University of Granada (UGR) & University of Málaga (UMA) international mobility & academic web platforms in Python, Django, PostgreSQL, JavaScript.
+- **Founder · WildFoxy Studios:** Shipped production Android apps (11K+ Google Play downloads) and full-stack web platforms ([Foxy Ads](https://foxyads.app), Cruising Now, Foxy Video Downloader, Spin the Bottle, Astra).
+
+## Education & Languages
+- **B.Sc. in Computer Science (Cybernetics):** University of Havana (2021)
+- **Postgraduate Specializations:** Intelligent Information Systems, Software Engineering, and Computer Architecture & Networks — CUJAE (2022)
+- **Languages:** Spanish (Native), English (B1), Italian (B1)
+

@@ -6,38 +6,45 @@ type AboutCopy = {
   title: readonly [lead: string, emphasis: string]
   introduction: string
   mission: string
+  founderLink: string
 }
 
 export const aboutCopy = {
   en: {
     title: ['About', 'us'],
-    introduction: 'WildFoxy Studios is an independent mobile app studio building useful, accessible tools for Android users.',
+    introduction: 'WildFoxy Studios is an independent mobile app studio founded by Sandy Javier Echevarria Montenegro, building useful, accessible tools for Android users.',
     mission: 'We build apps that solve everyday problems, with a focus on user experience, performance, and privacy. We believe technology should be simple, powerful, and accessible.',
+    founderLink: 'View Sandy Javier Echevarria Montenegro’s portfolio & CV',
   },
   fr: {
     title: ['À propos de', 'nous'],
-    introduction: 'WildFoxy Studios est un studio indépendant qui développe des outils mobiles utiles et accessibles pour Android.',
+    introduction: 'WildFoxy Studios est un studio indépendant fondé par Sandy Javier Echevarria Montenegro, qui développe des outils mobiles utiles et accessibles pour Android.',
     mission: 'Nous créons des applications qui répondent aux besoins du quotidien en privilégiant l’expérience utilisateur, les performances et la confidentialité. Pour nous, la technologie doit être simple, puissante et accessible.',
+    founderLink: 'Voir le portfolio et le CV de Sandy Javier Echevarria Montenegro',
   },
   de: {
     title: ['Über', 'uns'],
-    introduction: 'WildFoxy Studios ist ein unabhängiges Studio für mobile Apps, das nützliche und zugängliche Tools für Android entwickelt.',
+    introduction: 'WildFoxy Studios ist ein unabhängiges, von Sandy Javier Echevarria Montenegro gegründetes Studio für mobile Apps, das nützliche und zugängliche Tools für Android entwickelt.',
     mission: 'Wir entwickeln Apps für den Alltag und legen Wert auf Benutzerfreundlichkeit, Leistung und Datenschutz. Technologie soll einfach, leistungsstark und für alle zugänglich sein.',
+    founderLink: 'Portfolio & Lebenslauf von Sandy Javier Echevarria Montenegro ansehen',
   },
   it: {
     title: ['Chi', 'siamo'],
-    introduction: 'WildFoxy Studios è uno studio indipendente che sviluppa strumenti mobili utili e accessibili per chi usa Android.',
+    introduction: 'WildFoxy Studios è uno studio indipendente fondato da Sandy Javier Echevarria Montenegro che sviluppa strumenti mobili utili e accessibili per chi usa Android.',
     mission: 'Creiamo app che risolvono problemi quotidiani, con attenzione all’esperienza utente, alle prestazioni e alla privacy. Crediamo che la tecnologia debba essere semplice, potente e accessibile.',
+    founderLink: 'Vedi il portfolio e il CV di Sandy Javier Echevarria Montenegro',
   },
   pt: {
     title: ['Sobre', 'nós'],
-    introduction: 'WildFoxy Studios é um estúdio independente que cria ferramentas móveis úteis e acessíveis para quem usa Android.',
+    introduction: 'WildFoxy Studios é um estúdio independente fundado por Sandy Javier Echevarria Montenegro que cria ferramentas móveis úteis e acessíveis para quem usa Android.',
     mission: 'Criamos apps para resolver problemas do dia a dia, com atenção à experiência do usuário, ao desempenho e à privacidade. Acreditamos que a tecnologia deve ser simples, poderosa e acessível.',
+    founderLink: 'Ver o portfólio e o CV de Sandy Javier Echevarria Montenegro',
   },
   es: {
     title: ['Sobre', 'nosotros'],
-    introduction: 'WildFoxy Studios es un estudio independiente de desarrollo de aplicaciones móviles enfocado en crear herramientas útiles y accesibles para todos los usuarios de Android.',
+    introduction: 'WildFoxy Studios es un estudio independiente fundado por Sandy Javier Echevarria Montenegro, enfocado en crear aplicaciones móviles y herramientas web útiles y accesibles.',
     mission: 'Nuestra misión es desarrollar aplicaciones que resuelvan problemas reales del día a día, con un enfoque en la experiencia del usuario, el rendimiento y la privacidad. Creemos que la tecnología debe ser simple, potente y accesible.',
+    founderLink: 'Ver portafolio y currículum de Sandy Javier Echevarria Montenegro',
   },
 } satisfies Record<Locale, AboutCopy>
 

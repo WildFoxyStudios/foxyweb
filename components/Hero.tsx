@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import FoxArtwork from '@/components/FoxArtwork'
 import appsList from '@/data/apps-list.json'
 import { heroCopy } from '@/lib/catalogue-copy'
 import type { Locale } from '@/lib/i18n'
@@ -10,32 +11,6 @@ import type { Locale } from '@/lib/i18n'
 type PublishedApp = {
   ok: boolean
   info?: { minInstalls?: number; installs?: string }
-}
-
-const foxPoster = '/brand/fox-poster.webp'
-const mobileFoxPoster = '/brand/fox-poster-mobile.webp'
-const mobileScreen = '(max-width: 47.99rem)'
-
-function FoxArtwork() {
-  return (
-    <div className="hero-fox">
-      <link rel="preload" as="image" href={mobileFoxPoster} media={mobileScreen} fetchPriority="high" />
-      <link rel="preload" as="image" href={foxPoster} media="(min-width: 48rem)" fetchPriority="high" />
-      <picture>
-        <source media={mobileScreen} srcSet={mobileFoxPoster} />
-        <img src={foxPoster} alt="" width={384} height={384} fetchPriority="high" className="h-auto w-full" />
-      </picture>
-      <img
-        src="/brand/fox-eyes.webp"
-        alt=""
-        width={180}
-        height={66}
-        fetchPriority="low"
-        decoding="async"
-        className="fox-eyes"
-      />
-    </div>
-  )
 }
 
 export default function Hero({ locale }: { locale: Locale }) {

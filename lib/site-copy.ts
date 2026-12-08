@@ -5,11 +5,12 @@ export const navigation = [
   ['/#caracteristicas', 'features'],
   ['/#nosotros', 'about'],
   ['/#contacto', 'contact'],
+  ['/cv', 'portfolio'],
 ] as const
 
 export const siteCopy = {
   en: {
-    home: 'Home', projects: 'Web projects', apps: 'Apps', features: 'Features', about: 'About', contact: 'Contact',
+    home: 'Home', projects: 'Web projects', apps: 'Apps', features: 'Features', about: 'About', contact: 'Contact', portfolio: 'Portfolio · CV',
     language: 'Language', menu: 'Main menu',
     lightTheme: 'Switch to light theme', darkTheme: 'Switch to dark theme',
     privacy: 'Privacy policy', terms: 'Terms of use',
@@ -19,7 +20,7 @@ export const siteCopy = {
     notFound: 'Page not found', backHome: 'Back to home',
   },
   fr: {
-    home: 'Accueil', projects: 'Projets web', apps: 'Applications', features: 'Fonctionnalités', about: 'À propos', contact: 'Contact',
+    home: 'Accueil', projects: 'Projets web', apps: 'Applications', features: 'Fonctionnalités', about: 'À propos', contact: 'Contact', portfolio: 'Portfolio · CV',
     language: 'Langue', menu: 'Menu principal',
     lightTheme: 'Passer au thème clair', darkTheme: 'Passer au thème sombre',
     privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation',
@@ -29,7 +30,7 @@ export const siteCopy = {
     notFound: 'Page introuvable', backHome: 'Retour à l’accueil',
   },
   de: {
-    home: 'Startseite', projects: 'Webprojekte', apps: 'Apps', features: 'Funktionen', about: 'Über uns', contact: 'Kontakt',
+    home: 'Startseite', projects: 'Webprojekte', apps: 'Apps', features: 'Funktionen', about: 'Über uns', contact: 'Kontakt', portfolio: 'Portfolio · CV',
     language: 'Sprache', menu: 'Hauptmenü',
     lightTheme: 'Zum hellen Design wechseln', darkTheme: 'Zum dunklen Design wechseln',
     privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen',
@@ -39,7 +40,7 @@ export const siteCopy = {
     notFound: 'Seite nicht gefunden', backHome: 'Zur Startseite',
   },
   it: {
-    home: 'Home', projects: 'Progetti web', apps: 'App', features: 'Funzionalità', about: 'Chi siamo', contact: 'Contatti',
+    home: 'Home', projects: 'Progetti web', apps: 'App', features: 'Funzionalità', about: 'Chi siamo', contact: 'Contatti', portfolio: 'Portfolio · CV',
     language: 'Lingua', menu: 'Menu principale',
     lightTheme: 'Passa al tema chiaro', darkTheme: 'Passa al tema scuro',
     privacy: 'Informativa sulla privacy', terms: 'Termini di utilizzo',
@@ -49,7 +50,7 @@ export const siteCopy = {
     notFound: 'Pagina non trovata', backHome: 'Torna alla home',
   },
   pt: {
-    home: 'Início', projects: 'Projetos web', apps: 'Apps', features: 'Funcionalidades', about: 'Sobre nós', contact: 'Contato',
+    home: 'Início', projects: 'Projetos web', apps: 'Apps', features: 'Funcionalidades', about: 'Sobre nós', contact: 'Contato', portfolio: 'Portfólio · CV',
     language: 'Idioma', menu: 'Menu principal',
     lightTheme: 'Mudar para o tema claro', darkTheme: 'Mudar para o tema escuro',
     privacy: 'Política de privacidade', terms: 'Termos de uso',
@@ -59,7 +60,7 @@ export const siteCopy = {
     notFound: 'Página não encontrada', backHome: 'Voltar ao início',
   },
   es: {
-    home: 'Inicio', projects: 'Proyectos web', apps: 'Apps', features: 'Características', about: 'Nosotros', contact: 'Contacto',
+    home: 'Inicio', projects: 'Proyectos web', apps: 'Apps', features: 'Características', about: 'Nosotros', contact: 'Contacto', portfolio: 'Portafolio · CV',
     language: 'Idioma', menu: 'Menú principal',
     lightTheme: 'Cambiar al tema claro', darkTheme: 'Cambiar al tema oscuro',
     privacy: 'Política de privacidad', terms: 'Términos de uso',

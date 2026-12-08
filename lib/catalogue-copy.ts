@@ -1,6 +1,7 @@
 import type { Locale } from './i18n'
 
 type HeroCopy = {
+  byline: string
   description: string
   appsLink: string
   downloads: string
@@ -9,36 +10,42 @@ type HeroCopy = {
 
 export const heroCopy: Record<Locale, HeroCopy> = {
   en: {
+    byline: 'By Sandy Javier Echevarria Montenegro · Portfolio & CV',
     description: 'Android apps and websites, from a private video downloader to an online classifieds marketplace.',
     appsLink: 'Browse apps',
     downloads: 'Downloads',
     published: 'Published apps',
   },
   fr: {
+    byline: 'Par Sandy Javier Echevarria Montenegro · Portfolio & CV',
     description: 'Des applications Android et des sites web, du téléchargeur de vidéos au site de petites annonces.',
     appsLink: 'Voir les apps',
     downloads: 'Téléchargements',
     published: 'Applications publiées',
   },
   de: {
+    byline: 'Von Sandy Javier Echevarria Montenegro · Portfolio & CV',
     description: 'Android-Apps und Websites, vom Video-Downloader bis zum Kleinanzeigenportal.',
     appsLink: 'Apps ansehen',
     downloads: 'Downloads',
     published: 'Veröffentlichte Apps',
   },
   it: {
+    byline: 'Di Sandy Javier Echevarria Montenegro · Portfolio e CV',
     description: 'App Android e siti web, dal downloader di video alla piattaforma di annunci.',
     appsLink: 'Vedi le app',
     downloads: 'Download',
     published: 'App pubblicate',
   },
   pt: {
+    byline: 'Por Sandy Javier Echevarria Montenegro · Portfólio e CV',
     description: 'Apps Android e sites, do app para baixar vídeos à plataforma de classificados.',
     appsLink: 'Ver apps',
     downloads: 'Downloads',
     published: 'Apps publicados',
   },
   es: {
+    byline: 'Por Sandy Javier Echevarria Montenegro · Portafolio y CV',
     description: 'Apps Android y proyectos web, desde un descargador de vídeos hasta una plataforma de anuncios clasificados.',
     appsLink: 'Ver apps',
     downloads: 'Descargas',

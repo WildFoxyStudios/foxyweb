@@ -1,9 +1,11 @@
 "use client"
 
-import { ArrowUpRight, Download, Star } from 'lucide-react'
+import { ArrowUpRight, Download, Globe, Monitor, Star } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import SpotlightCard from '@/components/SpotlightCard'
 import { catalogueCopy } from '@/lib/catalogue-copy'
+import { directApps, directCopy, playApkDownloads } from '@/lib/direct-downloads'
 import type { Locale } from '@/lib/i18n'
 
 type AppInfo = {
@@ -41,6 +43,7 @@ const catalogueIcons: Record<string, string> = {
 
 export default function Apps({ locale }: { locale: Locale }) {
   const copy = catalogueCopy[locale]
+  const direct = directCopy[locale]
   const [results, setResults] = useState<{ locale: Locale; items: Record<string, StoreResult> }>()
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const request = useRef<AbortController | null>(null)
@@ -133,7 +136,7 @@ export default function Apps({ locale }: { locale: Locale }) {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {apps.map((app) => (
-          <article key={app.id} className="work-card">
+          <SpotlightCard key={app.id}>
             <div className="flex w-full items-center gap-3">
               <Image src={app.icon} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg bg-site-icon-bg object-cover" unoptimized={app.icon.startsWith('/')} />
               <div className="min-w-0">
@@ -163,7 +166,7 @@ export default function Apps({ locale }: { locale: Locale }) {
               <p className="mt-3 text-sm text-site-muted">{app.features.join(' · ')}</p>
             ) : null}
 
-            <div className="mt-auto pt-3">
+            <div className="mt-auto flex flex-wrap gap-x-5 pt-3">
               {app.isNew ? (
                 <p className="text-sm text-site-muted">{copy.upcoming}</p>
               ) : (
@@ -178,9 +181,58 @@ export default function Apps({ locale }: { locale: Locale }) {
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </a>
               )}
+              {playApkDownloads[app.id] && (
+                <a href={playApkDownloads[app.id]} download aria-label={`${direct.apk} · ${app.name}`} className="action-link text-sm">
+                  {direct.apk}
+                  <Download aria-hidden="true" size={16} />
+                </a>
+              )}
             </div>
-          </article>
+          </SpotlightCard>
         ))}
+      </div>
+
+      <div className="mt-12">
+        <h3 id="direct-downloads-title" className="text-xl font-semibold">{direct.title}</h3>
+        <p className="section-intro mt-2">{direct.intro}</p>
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {directApps.map((app) => {
+          const info = direct.apps[app.id]
+          return (
+            <SpotlightCard key={app.id}>
+              <div className="flex w-full items-center gap-3">
+                <Image src={app.icon} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg bg-site-icon-bg object-cover" unoptimized />
+                <div className="min-w-0">
+                  <h4 className="break-words text-lg font-semibold leading-tight">{app.name}</h4>
+                  <p className="mt-1 text-sm text-site-muted">{info.category} · {direct.beta}</p>
+                </div>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-site-secondary">{info.description}</p>
+
+              <div className="mt-auto flex flex-wrap gap-x-5 pt-3">
+                <a href={app.apk} download aria-label={`${direct.apk} · ${app.name}`} className="action-link text-sm">
+                  {direct.apk}
+                  <Download aria-hidden="true" size={16} />
+                </a>
+                {app.windows && (
+                  <a href={app.windows} download aria-label={`${direct.windows} · ${app.name}`} className="action-link text-sm">
+                    {direct.windows}
+                    <Monitor aria-hidden="true" size={16} />
+                  </a>
+                )}
+                {app.web && (
+                  <a href={app.web} target="_blank" rel="noopener noreferrer" aria-label={`${direct.web} · ${app.name}`} className="action-link text-sm">
+                    {direct.web}
+                    <Globe aria-hidden="true" size={16} />
+                  </a>
+                )}
+              </div>
+            </SpotlightCard>
+          )
+        })}
       </div>
     </section>
   )

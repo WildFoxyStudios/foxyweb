@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
+import SpotlightCard from '@/components/SpotlightCard'
 import type { Locale } from '@/lib/i18n'
 import { projectsCopy } from './home-copy'
 
@@ -27,7 +28,7 @@ export default function WebProjects({ locale }: { locale: Locale }) {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {projects.map(({ name, descriptionKey, url, icon }) => (
-          <article key={url} className="work-card">
+          <SpotlightCard key={url}>
             <div className="flex items-center gap-3">
               <Image src={icon} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg object-cover" unoptimized />
               <h3 className="text-lg font-semibold">{name}</h3>
@@ -39,7 +40,7 @@ export default function WebProjects({ locale }: { locale: Locale }) {
                 <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </div>
-          </article>
+          </SpotlightCard>
         ))}
       </div>
     </section>
