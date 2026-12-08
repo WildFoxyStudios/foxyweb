@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import SpotlightCard from '@/components/SpotlightCard'
 import { catalogueCopy } from '@/lib/catalogue-copy'
-import { directApps, directCopy, playApkDownloads } from '@/lib/direct-downloads'
+import { directApps, directCopy } from '@/lib/direct-downloads'
 import type { Locale } from '@/lib/i18n'
 
 type AppInfo = {
@@ -166,7 +166,7 @@ export default function Apps({ locale }: { locale: Locale }) {
               <p className="mt-3 text-sm text-site-muted">{app.features.join(' · ')}</p>
             ) : null}
 
-            <div className="mt-auto flex flex-wrap gap-x-5 pt-3">
+            <div className="mt-auto pt-3">
               {app.isNew ? (
                 <p className="text-sm text-site-muted">{copy.upcoming}</p>
               ) : (
@@ -181,19 +181,13 @@ export default function Apps({ locale }: { locale: Locale }) {
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </a>
               )}
-              {playApkDownloads[app.id] && (
-                <a href={playApkDownloads[app.id]} download aria-label={`${direct.apk} · ${app.name}`} className="action-link text-sm">
-                  {direct.apk}
-                  <Download aria-hidden="true" size={16} />
-                </a>
-              )}
             </div>
           </SpotlightCard>
         ))}
       </div>
 
       <div className="mt-12">
-        <h3 id="direct-downloads-title" className="text-xl font-semibold">{direct.title}</h3>
+        <h3 id="apps-in-development-title" className="text-xl font-semibold">{direct.title}</h3>
         <p className="section-intro mt-2">{direct.intro}</p>
       </div>
 

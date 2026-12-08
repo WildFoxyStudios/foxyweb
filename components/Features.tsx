@@ -1,4 +1,5 @@
 import { catalogueCopy } from '@/lib/catalogue-copy'
+import { directApps, directCopy } from '@/lib/direct-downloads'
 import type { Locale } from '@/lib/i18n'
 import { featuresCopy } from './home-copy'
 import { projectFeaturesCopy } from './project-features-copy'
@@ -7,12 +8,14 @@ export default function Features({ locale }: { locale: Locale }) {
   const copy = featuresCopy[locale]
   const projects = projectFeaturesCopy[locale]
   const apps = catalogueCopy[locale].fallback
+  const inDevelopment = directCopy[locale].apps
   const groups = [
     { id: 'foxy-downloader', name: apps['com.wildfoxy.downloader'].name, items: copy.items },
     { id: 'spin-bottle', name: apps['com.wildfoxy.spin_bottle'].name, items: projects.spinBottle },
     { id: 'astra', name: apps['com.wildfoxy.astra'].name, items: projects.astra },
     { id: 'cruising-now', name: 'Cruising Now', items: projects.cruisingNow },
     { id: 'foxy-ads', name: 'Foxy Ads', items: projects.foxyAds },
+    ...directApps.map(({ id, name }) => ({ id, name, items: inDevelopment[id].features })),
   ]
 
   return (
