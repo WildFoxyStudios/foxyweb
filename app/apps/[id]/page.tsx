@@ -2,6 +2,7 @@ import { readFile } from 'fs/promises'
 import path from 'path'
 import type { Metadata } from 'next'
 import { getLocale } from '@/lib/i18n-server'
+import { SITE_URL } from '@/lib/seo'
 
 const messages = {
   en: {
@@ -77,7 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${copy.title} · ${id} — WildFoxy Studios`,
     description: `${copy.description} ${id}`,
-    alternates: { canonical: `https://wildfoxy.vercel.app/apps/${id}` },
+    alternates: { canonical: `${SITE_URL}/apps/${id}` },
   }
 }
 

@@ -3,8 +3,8 @@
 > Computer Science graduate and Software Engineer with 9+ years of experience building scalable backend services, modern web platforms, cross-platform mobile apps, and AI solutions. Founder of WildFoxy Studios. Based in Mede, Lombardy, Italy (EU / CET) — available for remote worldwide & EU roles, B2B contracts, and technical consulting.
 
 ## Contact & Profiles
-- [Portfolio & Interactive CV](https://tudominio.com): Interactive web portfolio and curriculum vitae.
-- [Downloadable CV (PDF)](https://tudominio.com): Full resume in PDF format.
+- [Portfolio & Interactive CV](https://wildfoxy.dev/cv): Interactive web portfolio and curriculum vitae.
+- [Downloadable CV (PDF)](https://wildfoxy.dev/cv/Javier_Echevarria_CV_EN.pdf): Full resume in PDF format.
 - [Email Contact](mailto:wildfoxsuport@gmail.com): Direct email for inquiries and B2B contracts.
 - [LinkedIn Profile](https://www.linkedin.com/in/javier-echevarria-57690639b): Professional network and experience history.
 - [GitHub Profile](https://github.com/WildFoxyStudios): Open-source repositories and code samples.

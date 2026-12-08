@@ -1,6 +1,6 @@
 import { localeNames, matchLocale, type Locale } from './i18n'
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wildfoxy.vercel.app'
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wildfoxy.dev'
 
 export const ALL_LOCALES = Object.keys(localeNames) as Locale[]
 
