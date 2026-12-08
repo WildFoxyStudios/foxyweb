@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import FoxIntro from '@/components/FoxIntro'
 import Hero from '@/components/Hero'
 import WebProjects from '@/components/WebProjects'
 import Apps from '@/components/Apps'
@@ -41,6 +42,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <>
+      <FoxIntro />
       <main lang={locale} className="min-h-screen">
         <Hero locale={locale} />
         <WebProjects locale={locale} />

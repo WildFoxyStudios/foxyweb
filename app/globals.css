@@ -183,6 +183,123 @@
     pointer-events: none;
   }
 
+  /* ── Opening intro: the fox opens its eyes, then flies into the hero ── */
+  .fox-intro {
+    display: none;
+  }
+
+  html[data-intro] .fox-intro {
+    --intro-size: min(64vmin, 25rem);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: hidden;
+    animation: fox-intro-failsafe 0.4s ease 7s forwards;
+  }
+
+  .fox-intro-backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(55% 55% at 50% 50%, color-mix(in srgb, var(--site-accent) 9%, var(--site-bg)) 0%, var(--site-bg) 72%);
+  }
+
+  .fox-intro-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--intro-size) * 1.9);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(255 152 94 / 30%) 0%, rgb(255 152 94 / 10%) 38%, transparent 66%);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .fox-intro-fox {
+    position: absolute;
+    top: calc(50% - var(--intro-size) / 2);
+    left: calc(50% - var(--intro-size) / 2);
+    width: var(--intro-size);
+    aspect-ratio: 1;
+    opacity: 0;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity, filter;
+  }
+
+  .fox-intro-fox img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .fox-intro-eyes {
+    position: absolute;
+    inset: 40.1786% auto auto 23.2143%;
+    width: 53.5714%;
+    height: 19.6429%;
+    background: url('/brand/fox-eyes-open-strip.webp') 0% 0% / 1400% 100% no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+      linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+    mask-composite: intersect;
+  }
+
+  html[data-intro] body {
+    overflow: hidden;
+  }
+
+  html[data-intro] .hero-fox {
+    visibility: hidden;
+    animation: fox-intro-show 0s linear 7.2s forwards;
+  }
+
+  html[data-intro] .site-header,
+  html[data-intro] .hero-layout > div:first-child > * {
+    opacity: 0;
+    transform: translateY(1.1rem);
+    filter: blur(6px);
+    animation: fox-intro-show 0.6s ease 7.2s forwards;
+  }
+
+  html[data-intro] .site-header {
+    transform: translateY(-0.75rem);
+  }
+
+  html[data-intro-reveal] .site-header,
+  html[data-intro-reveal] .hero-layout > div:first-child > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 0.8s ease,
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.8s ease;
+  }
+
+  html[data-intro-reveal] .hero-layout > div:first-child > :nth-child(1) { transition-delay: 0.25s; }
+  html[data-intro-reveal] .hero-layout > div:first-child > :nth-child(2) { transition-delay: 0.38s; }
+  html[data-intro-reveal] .hero-layout > div:first-child > :nth-child(3) { transition-delay: 0.5s; }
+  html[data-intro-reveal] .hero-layout > div:first-child > :nth-child(4) { transition-delay: 0.62s; }
+  html[data-intro-reveal] .site-header { transition-delay: 0.55s; }
+
+  @keyframes fox-intro-failsafe {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes fox-intro-show {
+    to {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
   .site-section {
     border-top: 1px solid var(--site-line);
     padding-block: clamp(2.5rem, 5vw, 4.5rem);

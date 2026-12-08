@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
+import { introBootScript } from '@/components/FoxIntro'
 import Header from '@/components/Header'
 import PointerHalo from '@/components/PointerHalo'
 import { getLocale } from '@/lib/i18n-server'
@@ -48,7 +49,15 @@ export async function generateMetadata(): Promise<Metadata> {
         'max-snippet': -1,
       },
     },
-    icons: { icon: '/favicon.svg', shortcut: '/favicon.svg' },
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/brand/favicon-32.png', type: 'image/png', sizes: '32x32' },
+        { url: '/brand/favicon-192.png', type: 'image/png', sizes: '192x192' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+    },
   }
 }
 
@@ -65,7 +74,7 @@ export default async function RootLayout({
     '@id': `${SITE_URL}/#organization`,
     name: 'WildFoxy Studios',
     url: SITE_URL,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: `${SITE_URL}/brand/favicon-512.png`,
     founder: {
       '@type': 'Person',
       '@id': `${SITE_URL}/cv#javier`,
@@ -83,7 +92,10 @@ export default async function RootLayout({
     ],
   }
   return (
-    <html lang={locale} data-theme={theme}>
+    <html lang={locale} data-theme={theme} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
