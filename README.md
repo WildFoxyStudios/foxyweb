@@ -1,85 +1,75 @@
-<<<<<<< HEAD
-# foxyweb
-pagina oficial de desarrollo de wild foxy
-=======
-# WildFoxy Studios Website
+# WildFoxy Studios
 
-Sitio web oficial de WildFoxy Studios, desarrolladores de aplicaciones móviles para Android.
-# WildFoxy Studios Website
+Source code of [wildfoxy.dev](https://wildfoxy.dev): the studio site and personal portfolio of Javier Echevarria, Android and web developer.
 
-Sitio web oficial de WildFoxy Studios, desarrolladores de aplicaciones móviles para Android.
+The site presents the apps I publish on Google Play, the ones still in development, my web projects and my CV.
 
-## 🦊 Descripción
+## Stack
 
-Este es el sitio web de presentación de WildFoxy Studios, donde mostramos nuestras aplicaciones publicadas en Google Play Store.
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack) and React 19
+- TypeScript
+- Tailwind CSS 4
+- [Bun](https://bun.sh) as package manager and runtime
+- Deployed on [Vercel](https://vercel.com)
 
-### App Destacada: Foxy Downloader
-- 📱 Descargador de vídeos profesional
-- 🎵 Convertidor MP3/M4A
-- 🌐 Navegador con AdBlock integrado
-- ⚡ Descargas rápidas y en segundo plano
+## Features
 
-## 🚀 Tecnologías
+- **Live app catalogue.** `/api/apps` reads the package ids in `data/apps-list.json` and fetches ratings, installs and screenshots from Google Play with `google-play-scraper`. When Google Play does not answer, the page falls back to local data.
+- **App pages.** `/apps/[id]` shows details, screenshots and features for each published app.
+- **Apps in development.** Beta builds with APK, Windows and web links. The installers are hosted on [GitHub Releases](https://github.com/WildFoxyStudios/foxyweb/releases/tag/downloads), not in the repository.
+- **Portfolio and CV.** `/cv` with experience, skills and a downloadable PDF.
+- **Six languages.** English, Spanish, French, German, Italian and Portuguese. The language is chosen from the browser, a cookie or `?lang=`.
+- **SEO.** Metadata, Open Graph, JSON-LD, sitemap and robots, plus `llms.txt`.
+- **Subtle motion.** An intro animation on the first visit of a session, pointer light on cards and reduced motion support.
+- **Legal pages.** Privacy policy and terms, plus the privacy policies linked from the Play Store listings.
 
-- [Next.js 14](https://nextjs.org/) - Framework de React
-- [TypeScript](https://www.typescriptlang.org/) - Tipado estático
-- [Tailwind CSS](https://tailwindcss.com/) - Framework CSS
-- [Lucide React](https://lucide.dev/) - Iconos
+## Project structure
 
-## 📦 Instalación
+```
+app/          Routes: home, /apps/[id], /cv, /privacy, /terms, /api/apps, sitemap, robots
+components/   Page sections (Hero, Apps, Features, About, Contact...) and effects
+lib/          i18n, SEO helpers, portfolio data, copy for each section
+data/         Google Play package ids shown in the catalogue
+public/       Images, CV, privacy policies, app-ads.txt and the Dr. Abuse web build
+proxy.ts      Applies the ?lang= parameter and stores the chosen language
+```
+
+## Getting started
 
 ```bash
-# Instalar dependencias
-npm install
-
-# Ejecutar en desarrollo
-npm run dev
-
-# Compilar para producción
-npm run build
-
-# Iniciar servidor de producción
-npm start
+bun install
+bun run dev      # http://localhost:3000
 ```
 
-## 🌐 Despliegue en Vercel
+Other scripts:
 
-1. Sube el proyecto a GitHub
-2. Conecta tu repositorio con [Vercel](https://vercel.com)
-3. Vercel detectará automáticamente que es un proyecto Next.js
-4. ¡Listo! Tu sitio estará en línea
-
-### Variables de entorno (opcionales)
-No se requieren variables de entorno para el funcionamiento básico.
-
-## 📁 Estructura del Proyecto
-
-```
-wildfoxy-studios/
-├── app/
-│   ├── globals.css      # Estilos globales
-│   ├── layout.tsx       # Layout principal
-│   └── page.tsx         # Página principal
-├── components/
-│   ├── Header.tsx       # Navegación
-│   ├── Hero.tsx         # Sección hero
-│   ├── Apps.tsx         # Lista de apps
-│   ├── Features.tsx     # Características
-│   ├── About.tsx        # Sobre nosotros
-│   ├── Contact.tsx      # Formulario de contacto
-│   └── Footer.tsx       # Pie de página
-├── public/
-│   └── logo_fox_image.png  # Logo
-├── package.json
-├── tailwind.config.mts
-├── tsconfig.json
-└── next.config.js
+```bash
+bun run build    # production build
+bun run start    # serve the production build
+bun run lint     # type check
 ```
 
-## 📱 Apps en Google Play
+### Environment
 
-- [Foxy - Descargador Profesional](https://play.google.com/store/apps/details?id=com.wildfoxy.downloader)
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://wildfoxy.dev` | Base URL for canonical links, sitemap and Open Graph |
 
-## 📝 Licencia
+No other configuration is needed.
 
-© 2024 WildFoxy Studios. Todos los derechos reservados.
+## Adding an app
+
+- **Published on Google Play:** add its package id to `data/apps-list.json`.
+- **In development:** add it to `lib/direct-downloads.ts` and upload the installer to the `downloads` release.
+
+## Deployment
+
+Every push to `main` deploys to production on Vercel.
+
+## Contact
+
+- Website: [wildfoxy.dev](https://wildfoxy.dev)
+- LinkedIn: [Javier Echevarria](https://www.linkedin.com/in/javier-echevarria-57690639b)
+- Google Play: [WildFoxy Studios](https://play.google.com/store/apps/dev?id=7871941826580712309)
+
+© 2020–present WildFoxy Studios. All rights reserved.

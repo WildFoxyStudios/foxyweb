@@ -1,4 +1,16 @@
+# dependencies
 node_modules
-.vercel
-.env*.local
+
+# build output
 .next
+out
+
+# env and platform
+.env*.local
+.vercel
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.log
+.tmp_*
