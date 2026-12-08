@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/i18n'
 import { featuresCopy } from './home-copy'
 import { projectFeaturesCopy } from './project-features-copy'
 
-const VISIBLE_GROUPS = 3
+const VISIBLE_GROUPS = 4
 const MAX_ITEMS = 6
 
 const moreLabels: Record<Locale, { more: string; less: string }> = {
@@ -24,11 +24,11 @@ export default function Features({ locale }: { locale: Locale }) {
   const inDevelopment = directCopy[locale].apps
   const groups = [
     { id: 'foxy-downloader', name: apps['com.wildfoxy.downloader'].name, items: copy.items },
+    { id: 'uniconverter', name: 'UniConverter', items: projects.uniconverter },
     { id: 'spin-bottle', name: apps['com.wildfoxy.spin_bottle'].name, items: projects.spinBottle },
     { id: 'astra', name: apps['com.wildfoxy.astra'].name, items: projects.astra },
     { id: 'cruising-now', name: 'Cruising Now', items: projects.cruisingNow },
     { id: 'foxy-ads', name: 'Foxy Ads', items: projects.foxyAds },
-    { id: 'uniconverter', name: 'UniConverter', items: projects.uniconverter },
     ...directApps.map(({ id, name }) => ({ id, name, items: inDevelopment[id].features })),
   ]
 
