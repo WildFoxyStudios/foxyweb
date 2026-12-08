@@ -9,6 +9,8 @@ export const INTRO_STORAGE_KEY = 'wildfoxy_intro_seen'
 export const introBootScript = `(function(){try{var d=document.documentElement;if(location.pathname!=='/'||sessionStorage.getItem('${INTRO_STORAGE_KEY}')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-intro','')}catch(e){}})()`
 
 const EYE_FRAMES = 14
+// One value per frame of the sprite strip (jump-none lands exactly on each frame).
+const EYE_STEPS = `steps(${EYE_FRAMES}, jump-none)`
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const EASE_FLIGHT = 'cubic-bezier(0.7, 0, 0.2, 1)'
 
@@ -82,7 +84,7 @@ export default function FoxIntro() {
       play(eyes, [
         { backgroundPosition: '0% 0%' },
         { backgroundPosition: '100% 0%' },
-      ], { duration: 620, easing: `steps(${EYE_FRAMES - 1}, jump-none)` })
+      ], { duration: 620, easing: EYE_STEPS })
       play(glow, [
         { opacity: 0.55, transform: 'translate(-50%, -50%) scale(0.9)' },
         { opacity: 1, transform: 'translate(-50%, -50%) scale(1.12)', offset: 0.45 },
@@ -90,8 +92,17 @@ export default function FoxIntro() {
       ], { duration: 900, easing: EASE_OUT })
     })
 
-    // 3. It flies to its place in the hero while the page appears.
-    at(2050, () => {
+    // 3. A quick blink before it moves.
+    at(1950, () => {
+      play(eyes, [
+        { backgroundPosition: '100% 0%', easing: EYE_STEPS },
+        { backgroundPosition: '0% 0%', offset: 0.5, easing: EYE_STEPS },
+        { backgroundPosition: '100% 0%' },
+      ], { duration: 420 })
+    })
+
+    // 4. It flies to its place in the hero while the page appears.
+    at(2550, () => {
       const target = document.querySelector<HTMLElement>('.hero-fox')
       const from = fox.getBoundingClientRect()
       if (!target || from.width === 0) {
