@@ -43,7 +43,6 @@ export default function PointerHalo() {
   const ambientRef = useRef<HTMLDivElement>(null)
   const kineticRef = useRef<HTMLDivElement>(null)
   const coreRef = useRef<HTMLDivElement>(null)
-  const ringRef = useRef<HTMLDivElement>(null)
   const reticleLayerRef = useRef<HTMLDivElement>(null)
   const lensRef = useRef<HTMLDivElement>(null)
   const lensContentRef = useRef<HTMLDivElement>(null)
@@ -52,11 +51,10 @@ export default function PointerHalo() {
     const ambient = ambientRef.current
     const kinetic = kineticRef.current
     const core = coreRef.current
-    const ring = ringRef.current
     const reticleLayer = reticleLayerRef.current
     const lens = lensRef.current
     const lensContent = lensContentRef.current
-    if (!ambient || !kinetic || !core || !ring || !reticleLayer || !lens || !lensContent) return
+    if (!ambient || !kinetic || !core || !reticleLayer || !lens || !lensContent) return
 
     const mediaQuery = window.matchMedia(
       '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
@@ -80,7 +78,6 @@ export default function PointerHalo() {
     let ax = 0, ay = 0, aScale = 1, aOpacity = 0
     let kx = 0, ky = 0, kAngle = 0, kStretch = 0, kOpacity = 0
     let cx = 0, cy = 0, cScale = 1, cOpacity = 0
-    let rx = 0, ry = 0, rScale = 0.62, rOpacity = 0
 
     // Hero fox depth parallax
     let fox: HTMLElement | null = null
@@ -141,7 +138,6 @@ export default function PointerHalo() {
       const aLerp = 1 - Math.exp(-dt * 5.2)
       const kLerp = 1 - Math.exp(-dt * 14.5)
       const cLerp = 1 - Math.exp(-dt * 28)
-      const rLerp = 1 - Math.exp(-dt * 24)
       const stateLerp = 1 - Math.exp(-dt * 14)
       const tiltLerp = 1 - Math.exp(-dt * 10)
       const foxLerp = 1 - Math.exp(-dt * 4.2)
@@ -158,8 +154,6 @@ export default function PointerHalo() {
       ky += (ty - ky) * kLerp
       cx += (tx - cx) * cLerp
       cy += (ty - cy) * cLerp
-      rx += (tx - rx) * rLerp
-      ry += (ty - ry) * rLerp
       lx += (tx - lx) * lensLerp
       ly += (ty - ly) * lensLerp
 
@@ -182,16 +176,12 @@ export default function PointerHalo() {
       const targetKOpacity = visible ? (interactive ? 1 : Math.min(1, 0.82 + kStretch * 0.45)) : 0
       const targetCOpacity = visible ? (interactive ? 1 : overCard ? 0.88 : 0.72) : 0
       const targetCScale = pressed ? 0.78 : interactive ? 1.24 : 1
-      const targetROpacity = visible && interactive ? (pressed ? 0.96 : 0.8) : 0
-      const targetRScale = pressed ? 0.82 : interactive ? 1 : 0.62
 
       aOpacity += (targetAOpacity - aOpacity) * stateLerp
       aScale += (targetAScale - aScale) * stateLerp
       kOpacity += (targetKOpacity - kOpacity) * stateLerp
       cOpacity += (targetCOpacity - cOpacity) * stateLerp
       cScale += (targetCScale - cScale) * stateLerp
-      rOpacity += (targetROpacity - rOpacity) * stateLerp
-      rScale += (targetRScale - rScale) * stateLerp
 
       const lensOn = visible && textEl !== null && !interactive && !pressed
       const targetLOpacity = lensOn ? 1 : 0
@@ -209,8 +199,6 @@ export default function PointerHalo() {
       core.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) translate(-50%, -50%) scale3d(${cScale.toFixed(3)}, ${cScale.toFixed(3)}, 1)`
       core.style.opacity = cOpacity.toFixed(3)
 
-      ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) translate(-50%, -50%) scale3d(${rScale.toFixed(3)}, ${rScale.toFixed(3)}, 1)`
-      ring.style.opacity = rOpacity.toFixed(3)
 
       if (lOpacity > 0.002 || targetLOpacity > 0) {
         lens.style.transform = `translate3d(${lx.toFixed(2)}px, ${ly.toFixed(2)}px, 0) translate(-50%, -50%) scale3d(${lScale.toFixed(3)}, ${lScale.toFixed(3)}, 1)`
@@ -230,10 +218,8 @@ export default function PointerHalo() {
         kStretch < 0.003 &&
         Math.abs(targetAOpacity - aOpacity) < 0.003 &&
         Math.abs(targetCOpacity - cOpacity) < 0.003 &&
-        Math.abs(targetROpacity - rOpacity) < 0.003 &&
         Math.abs(targetAScale - aScale) < 0.003 &&
         Math.abs(targetCScale - cScale) < 0.003 &&
-        Math.abs(targetRScale - rScale) < 0.003 &&
         Math.hypot(tx - lx, ty - ly) < 0.1 &&
         Math.abs(targetLOpacity - lOpacity) < 0.003 &&
         Math.abs(targetLScale - lScale) < 0.003
@@ -398,8 +384,8 @@ export default function PointerHalo() {
       sx = window.scrollX
       sy = window.scrollY
       if (!initialized) {
-        ax = kx = cx = rx = lx = tx
-        ay = ky = cy = ry = ly = ty
+        ax = kx = cx = lx = tx
+        ay = ky = cy = ly = ty
         kStretch = 0
         initialized = true
       }
@@ -473,7 +459,6 @@ export default function PointerHalo() {
       ambient.style.opacity = '0'
       kinetic.style.opacity = '0'
       core.style.opacity = '0'
-      ring.style.opacity = '0'
       lens.style.opacity = '0'
       lOpacity = 0
       lScale = 0.6
@@ -558,7 +543,6 @@ export default function PointerHalo() {
         <div className="pointer-halo-core" ref={coreRef} />
       </div>
       <div className="pointer-reticle-layer" aria-hidden="true" ref={reticleLayerRef}>
-        <div className="pointer-halo-ring" ref={ringRef} />
         <div className="pointer-lens" ref={lensRef}>
           <div className="pointer-lens-content" ref={lensContentRef} />
         </div>

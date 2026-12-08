@@ -579,8 +579,7 @@
 
   .pointer-halo-ambient,
   .pointer-halo-kinetic,
-  .pointer-halo-core,
-  .pointer-halo-ring {
+  .pointer-halo-core {
     position: absolute;
     top: 0;
     left: 0;
@@ -603,13 +602,6 @@
   .pointer-halo-core {
     width: 9.5rem;
     background: var(--site-halo-core);
-  }
-
-  .pointer-halo-ring {
-    width: 2.25rem;
-    border: 1px solid var(--site-reticle-border);
-    background: var(--site-reticle-fill);
-    box-shadow: var(--site-reticle-shadow);
   }
 
   .pointer-lens {
