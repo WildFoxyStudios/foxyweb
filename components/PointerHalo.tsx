@@ -13,6 +13,13 @@ import {
 const INTERACTIVE_SELECTOR =
   'a, button, select, summary, input, textarea, label, [role="button"]'
 const MAGNETIC_SELECTOR = '.action-primary, .action-link, [data-magnetic]'
+const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, dt, dd, li, blockquote, figcaption, td, th'
+const TEXT_EXCLUDE = 'header, nav, [data-no-lens]'
+const LENS_ZOOM = 1.65
+const INHERITED_TEXT_PROPS = [
+  'color', 'font-family', 'font-size', 'font-style', 'font-weight', 'letter-spacing',
+  'line-height', 'text-align', 'text-transform', 'word-spacing', 'white-space',
+] as const
 
 const CARD_TILT_DEG = 3.2
 const CARD_LIFT_PX = 3
@@ -38,6 +45,8 @@ export default function PointerHalo() {
   const coreRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const reticleLayerRef = useRef<HTMLDivElement>(null)
+  const lensRef = useRef<HTMLDivElement>(null)
+  const lensContentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ambient = ambientRef.current
@@ -45,7 +54,9 @@ export default function PointerHalo() {
     const core = coreRef.current
     const ring = ringRef.current
     const reticleLayer = reticleLayerRef.current
-    if (!ambient || !kinetic || !core || !ring || !reticleLayer) return
+    const lens = lensRef.current
+    const lensContent = lensContentRef.current
+    if (!ambient || !kinetic || !core || !ring || !reticleLayer || !lens || !lensContent) return
 
     const mediaQuery = window.matchMedia(
       '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
@@ -77,6 +88,14 @@ export default function PointerHalo() {
     let foxX = 0
     let foxY = 0
 
+    // Magnifier lens over text
+    let textEl: HTMLElement | null = null
+    let textDirty = false
+    let textLeft = 0
+    let textTop = 0
+    let lensRadius = 76
+    let lx = 0, ly = 0, lScale = 0.6, lOpacity = 0
+
     // Magnetic controls
     const magnets = new Map<HTMLElement, Magnet>()
     let activeMagnet: Magnet | null = null
@@ -92,6 +111,16 @@ export default function PointerHalo() {
           fox = document.querySelector<HTMLElement>('.hero-fox, .hero-portrait')
         }
         if (fox) foxRect = layoutRect(fox)
+        textDirty = true
+      }
+      if (textDirty) {
+        textDirty = false
+        lensRadius = lens.offsetWidth / 2 || lensRadius
+        if (textEl && textEl.isConnected) {
+          const rect = layoutRect(textEl)
+          textLeft = rect.left
+          textTop = rect.top
+        }
       }
       for (const m of magnets.values()) {
         if (!m.el.isConnected) {
@@ -117,6 +146,8 @@ export default function PointerHalo() {
       const tiltLerp = 1 - Math.exp(-dt * 10)
       const foxLerp = 1 - Math.exp(-dt * 4.2)
       const magnetLerp = 1 - Math.exp(-dt * 16)
+      const lensLerp = 1 - Math.exp(-dt * 22)
+      const lensStateLerp = 1 - Math.exp(-dt * 12)
 
       const prevKx = kx
       const prevKy = ky
@@ -129,6 +160,8 @@ export default function PointerHalo() {
       cy += (ty - cy) * cLerp
       rx += (tx - rx) * rLerp
       ry += (ty - ry) * rLerp
+      lx += (tx - lx) * lensLerp
+      ly += (ty - ly) * lensLerp
 
       const vx = (kx - prevKx) / dt
       const vy = (ky - prevKy) / dt
@@ -160,6 +193,12 @@ export default function PointerHalo() {
       rOpacity += (targetROpacity - rOpacity) * stateLerp
       rScale += (targetRScale - rScale) * stateLerp
 
+      const lensOn = visible && textEl !== null && !interactive && !pressed
+      const targetLOpacity = lensOn ? 1 : 0
+      const targetLScale = lensOn ? 1 : 0.6
+      lOpacity += (targetLOpacity - lOpacity) * lensStateLerp
+      lScale += (targetLScale - lScale) * lensStateLerp
+
       // ── Phase 3: compositor-only writes ────────────────────────
       ambient.style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0) translate(-50%, -50%) scale3d(${aScale.toFixed(3)}, ${aScale.toFixed(3)}, 1)`
       ambient.style.opacity = aOpacity.toFixed(3)
@@ -173,6 +212,18 @@ export default function PointerHalo() {
       ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) translate(-50%, -50%) scale3d(${rScale.toFixed(3)}, ${rScale.toFixed(3)}, 1)`
       ring.style.opacity = rOpacity.toFixed(3)
 
+      if (lOpacity > 0.002 || targetLOpacity > 0) {
+        lens.style.transform = `translate3d(${lx.toFixed(2)}px, ${ly.toFixed(2)}px, 0) translate(-50%, -50%) scale3d(${lScale.toFixed(3)}, ${lScale.toFixed(3)}, 1)`
+        lens.style.opacity = lOpacity.toFixed(3)
+        const px = lx + sx - textLeft
+        const py = ly + sy - textTop
+        lensContent.style.transform = `translate3d(${(lensRadius - px * LENS_ZOOM).toFixed(2)}px, ${(lensRadius - py * LENS_ZOOM).toFixed(2)}px, 0) scale(${LENS_ZOOM})`
+      } else if (lens.style.opacity !== '0') {
+        lens.style.opacity = '0'
+        lOpacity = 0
+        if (!textEl) lensContent.replaceChildren()
+      }
+
       let settled =
         Math.hypot(tx - ax, ty - ay) < 0.15 &&
         Math.hypot(tx - kx, ty - ky) < 0.1 &&
@@ -182,7 +233,10 @@ export default function PointerHalo() {
         Math.abs(targetROpacity - rOpacity) < 0.003 &&
         Math.abs(targetAScale - aScale) < 0.003 &&
         Math.abs(targetCScale - cScale) < 0.003 &&
-        Math.abs(targetRScale - rScale) < 0.003
+        Math.abs(targetRScale - rScale) < 0.003 &&
+        Math.hypot(tx - lx, ty - ly) < 0.1 &&
+        Math.abs(targetLOpacity - lOpacity) < 0.003 &&
+        Math.abs(targetLScale - lScale) < 0.003
 
       // Cards: proximity rim, surface sheen, 3D tilt + lift
       const docX = cx + sx
@@ -308,6 +362,35 @@ export default function PointerHalo() {
       animation.onfinish = animation.oncancel = () => el.remove()
     }
 
+    const surfaceBehind = (el: Element) => {
+      let node: Element | null = el
+      while (node && node !== document.documentElement) {
+        const bg = getComputedStyle(node).backgroundColor
+        if (bg && bg !== 'transparent' && !/rgba?\(.*,\s*0\)$/.test(bg)) return bg
+        node = node.parentElement
+      }
+      return ''
+    }
+
+    const setTextTarget = (el: HTMLElement | null) => {
+      if (el === textEl) return
+      textEl = el
+      if (!el) return
+      const computed = getComputedStyle(el)
+      const clone = el.cloneNode(true) as HTMLElement
+      for (const node of [clone, ...clone.querySelectorAll<HTMLElement>('[id]')]) node.removeAttribute('id')
+      for (const prop of INHERITED_TEXT_PROPS) clone.style.setProperty(prop, computed.getPropertyValue(prop))
+      clone.style.margin = '0'
+      clone.style.width = `${el.offsetWidth}px`
+      clone.style.transform = 'none'
+      clone.style.animation = 'none'
+      clone.style.transition = 'none'
+      lensContent.replaceChildren(clone)
+      const surface = surfaceBehind(el)
+      lens.style.setProperty('--lens-surface', surface || 'transparent')
+      textDirty = true
+    }
+
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
       tx = event.clientX
@@ -315,8 +398,8 @@ export default function PointerHalo() {
       sx = window.scrollX
       sy = window.scrollY
       if (!initialized) {
-        ax = kx = cx = rx = tx
-        ay = ky = cy = ry = ty
+        ax = kx = cx = rx = lx = tx
+        ay = ky = cy = ry = ly = ty
         kStretch = 0
         initialized = true
       }
@@ -329,6 +412,8 @@ export default function PointerHalo() {
       const target = event.target instanceof Element ? event.target : null
       interactive = Boolean(target?.closest(INTERACTIVE_SELECTOR))
       overCard = Boolean(target?.closest('.work-card'))
+      const textTarget = target?.closest<HTMLElement>(TEXT_SELECTOR) ?? null
+      setTextTarget(textTarget && !textTarget.closest(TEXT_EXCLUDE) && textTarget.textContent?.trim() ? textTarget : null)
 
       const magnetEl = target?.closest<HTMLElement>(MAGNETIC_SELECTOR) ?? null
       if (magnetEl !== (activeMagnet?.el ?? null)) {
@@ -371,6 +456,7 @@ export default function PointerHalo() {
       sx = window.scrollX
       sy = window.scrollY
       for (const m of magnets.values()) m.dirty = true
+      textDirty = true
       if (visible) schedule()
     }
 
@@ -388,6 +474,11 @@ export default function PointerHalo() {
       kinetic.style.opacity = '0'
       core.style.opacity = '0'
       ring.style.opacity = '0'
+      lens.style.opacity = '0'
+      lOpacity = 0
+      lScale = 0.6
+      textEl = null
+      lensContent.replaceChildren()
       for (const entry of getRegisteredCards()) {
         entry.rimOpacity = entry.sheenOpacity = 0
         entry.tiltX = entry.tiltY = entry.lift = 0
@@ -408,6 +499,7 @@ export default function PointerHalo() {
       interactive = false
       overCard = false
       activeMagnet = null
+      textEl = null
       if (mediaQuery.matches && initialized) {
         schedule()
       } else {
@@ -467,6 +559,9 @@ export default function PointerHalo() {
       </div>
       <div className="pointer-reticle-layer" aria-hidden="true" ref={reticleLayerRef}>
         <div className="pointer-halo-ring" ref={ringRef} />
+        <div className="pointer-lens" ref={lensRef}>
+          <div className="pointer-lens-content" ref={lensContentRef} />
+        </div>
       </div>
     </>
   )
