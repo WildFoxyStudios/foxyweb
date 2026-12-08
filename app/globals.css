@@ -43,9 +43,6 @@
   --site-reticle-border: rgb(255 194 148 / 46%);
   --site-reticle-fill: radial-gradient(circle, rgb(255 176 120 / 14%) 0%, rgb(255 152 94 / 3%) 70%, transparent 100%);
   --site-reticle-shadow: 0 0 18px rgb(255 152 94 / 22%);
-  --site-lens-shadow: 0 22px 44px -14px rgb(0 0 0 / 70%), 0 0 0 1px rgb(255 194 148 / 18%), 0 0 28px rgb(255 152 94 / 20%);
-  --site-lens-glint: rgb(255 244 232 / 16%);
-  --site-lens-vignette: rgb(0 0 0 / 16%);
   --site-card-rim: radial-gradient(
     circle closest-side,
     rgb(255 218 182 / 78%) 0%,
@@ -101,9 +98,6 @@
   --site-reticle-border: rgb(161 64 23 / 36%);
   --site-reticle-fill: radial-gradient(circle, rgb(209 93 47 / 10%) 0%, transparent 72%);
   --site-reticle-shadow: 0 0 14px rgb(196 86 38 / 14%);
-  --site-lens-shadow: 0 20px 40px -16px rgb(60 36 20 / 38%), 0 0 0 1px rgb(161 64 23 / 16%), 0 0 22px rgb(196 86 38 / 12%);
-  --site-lens-glint: rgb(255 255 255 / 70%);
-  --site-lens-vignette: rgb(80 50 30 / 6%);
   --site-card-rim: radial-gradient(
     circle closest-side,
     rgb(196 78 30 / 62%) 0%,
@@ -602,42 +596,6 @@
   .pointer-halo-core {
     width: 9.5rem;
     background: var(--site-halo-core);
-  }
-
-  .pointer-lens {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 9.5rem;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 9999px;
-    opacity: 0;
-    background: linear-gradient(var(--lens-surface, transparent), var(--lens-surface, transparent)), var(--site-bg);
-    box-shadow: var(--site-lens-shadow);
-    will-change: transform, opacity;
-  }
-
-  .pointer-lens-content {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0 0;
-    will-change: transform;
-  }
-
-  .pointer-lens::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background:
-      radial-gradient(circle at 30% 24%, var(--site-lens-glint) 0%, transparent 38%),
-      radial-gradient(circle, transparent 70%, var(--site-lens-vignette) 100%);
-    box-shadow:
-      inset 0 0 0 1px var(--site-reticle-border),
-      inset 0 1px 1px rgb(255 255 255 / 28%),
-      inset 0 -6px 12px var(--site-lens-vignette);
   }
 
   .pointer-pulse {
