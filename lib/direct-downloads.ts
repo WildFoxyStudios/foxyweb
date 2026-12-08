@@ -11,11 +11,15 @@ type DirectApp = {
   web?: string
 }
 
-// Apps served straight from /public (not on Google Play yet).
+// Installers live in the repository's "downloads" GitHub Release, so they
+// do not weigh down every deployment.
+const RELEASE = 'https://github.com/WildFoxyStudios/foxyweb/releases/download/downloads'
+
+// Apps not on Google Play yet.
 export const directApps: DirectApp[] = [
-  { id: 'fox-music', name: 'Fox Music', icon: '/catalogue/fox-music.webp', apk: '/fox_music.apk', windows: '/fox_music.exe' },
-  { id: 'wild-vpn', name: 'Wild VPN', icon: '/catalogue/wild-vpn.webp', apk: '/wild_vpn.apk' },
-  { id: 'dr-abuse', name: 'Dr. Abuse', icon: '/catalogue/dr-abuse.webp', apk: '/dr.abuse.apk', web: '/dr-abuse/index.html' },
+  { id: 'fox-music', name: 'Fox Music', icon: '/catalogue/fox-music.webp', apk: `${RELEASE}/fox_music.apk`, windows: `${RELEASE}/fox_music.exe` },
+  { id: 'wild-vpn', name: 'Wild VPN', icon: '/catalogue/wild-vpn.webp', apk: `${RELEASE}/wild_vpn.apk` },
+  { id: 'dr-abuse', name: 'Dr. Abuse', icon: '/catalogue/dr-abuse.webp', apk: `${RELEASE}/dr.abuse.apk`, web: '/dr-abuse/index.html' },
 ]
 
 type Feature = readonly [title: string, description: string]
