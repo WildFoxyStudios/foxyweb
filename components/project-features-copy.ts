@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n'
 
 type Feature = readonly [title: string, description: string]
-type ProjectFeatures = Record<'spinBottle' | 'astra' | 'cruisingNow' | 'foxyAds', readonly Feature[]>
+type ProjectFeatures = Record<'spinBottle' | 'astra' | 'cruisingNow' | 'foxyAds' | 'uniconverter', readonly Feature[]>
 
 export const projectFeaturesCopy = {
   en: {
@@ -25,6 +25,11 @@ export const projectFeaturesCopy = {
       ['Search by category or city', 'Find listings for property, vehicles, electronics and more.'],
       ['Direct contact', 'Reach buyers and sellers through chat, WhatsApp or by phone.'],
     ],
+    uniconverter: [
+      ['Video and audio tools', 'Trim, merge, convert, add subtitles, equalize and remove vocals.'],
+      ['PDF toolkit', 'Merge, split, compress, protect and convert PDF files.'],
+      ['Private by design', 'Files are processed in your browser and never leave your device.'],
+    ],
   },
   fr: {
     spinBottle: [
@@ -46,6 +51,11 @@ export const projectFeaturesCopy = {
       ['Annonces gratuites', 'Publiez une annonce avec des photos, une description et un prix.'],
       ['Recherche par catégorie ou par ville', 'Trouvez des annonces de biens immobiliers, de véhicules, d’appareils électroniques et plus encore.'],
       ['Contact direct', 'Échangez avec les acheteurs et les vendeurs par messagerie, par WhatsApp ou par téléphone.'],
+    ],
+    uniconverter: [
+      ['Outils vidéo et audio', 'Coupez, fusionnez, convertissez, ajoutez des sous-titres, égalisez et supprimez les voix.'],
+      ['Boîte à outils PDF', 'Fusionnez, divisez, compressez, protégez et convertissez vos PDF.'],
+      ['Confidentiel par conception', 'Les fichiers sont traités dans votre navigateur et ne quittent jamais votre appareil.'],
     ],
   },
   de: {
@@ -69,6 +79,11 @@ export const projectFeaturesCopy = {
       ['Suche nach Kategorie oder Stadt', 'Finde Anzeigen für Immobilien, Fahrzeuge, Elektronik und mehr.'],
       ['Direkter Kontakt', 'Kontaktiere Käufer und Verkäufer per Chat, WhatsApp oder Telefon.'],
     ],
+    uniconverter: [
+      ['Video- und Audiotools', 'Schneiden, zusammenfügen, umwandeln, Untertitel hinzufügen, entzerren und Gesang entfernen.'],
+      ['PDF-Werkzeuge', 'PDFs zusammenfügen, teilen, komprimieren, schützen und umwandeln.'],
+      ['Privat von Grund auf', 'Dateien werden im Browser verarbeitet und verlassen nie Ihr Gerät.'],
+    ],
   },
   it: {
     spinBottle: [
@@ -90,6 +105,11 @@ export const projectFeaturesCopy = {
       ['Annunci gratuiti', 'Pubblica un annuncio con foto, descrizione e prezzo.'],
       ['Ricerca per categoria o città', 'Trova annunci di immobili, veicoli, elettronica e altro ancora.'],
       ['Contatto diretto', 'Contatta acquirenti e venditori via chat, WhatsApp o telefono.'],
+    ],
+    uniconverter: [
+      ['Strumenti video e audio', 'Taglia, unisci, converti, aggiungi sottotitoli, equalizza e rimuovi la voce.'],
+      ['Strumenti PDF', 'Unisci, dividi, comprimi, proteggi e converti i PDF.'],
+      ['Privacy by design', 'I file vengono elaborati nel browser e non lasciano mai il tuo dispositivo.'],
     ],
   },
   pt: {
@@ -113,6 +133,11 @@ export const projectFeaturesCopy = {
       ['Busca por categoria ou cidade', 'Encontre anúncios de imóveis, veículos, eletrônicos e muito mais.'],
       ['Contato direto', 'Fale com compradores e vendedores pelo chat, WhatsApp ou telefone.'],
     ],
+    uniconverter: [
+      ['Ferramentas de vídeo e áudio', 'Corte, junte, converta, adicione legendas, equalize e remova vozes.'],
+      ['Ferramentas de PDF', 'Junte, divida, comprima, proteja e converta PDFs.'],
+      ['Privacidade desde o início', 'Os arquivos são processados no navegador e nunca saem do seu dispositivo.'],
+    ],
   },
   es: {
     spinBottle: [
@@ -134,6 +159,11 @@ export const projectFeaturesCopy = {
       ['Anuncios gratuitos', 'Publica un anuncio con fotos, descripción y precio.'],
       ['Búsqueda por categoría o ciudad', 'Encuentra anuncios de inmuebles, vehículos, electrónica y más.'],
       ['Contacto directo', 'Habla con compradores y vendedores por chat, WhatsApp o teléfono.'],
+    ],
+    uniconverter: [
+      ['Vídeo y audio', 'Corta, une, convierte, añade subtítulos, ecualiza y elimina voces.'],
+      ['Herramientas PDF', 'Une, divide, comprime, protege y convierte archivos PDF.'],
+      ['Privacidad por diseño', 'Los archivos se procesan en tu navegador y nunca salen de tu dispositivo.'],
     ],
   },
 } satisfies Record<Locale, ProjectFeatures>

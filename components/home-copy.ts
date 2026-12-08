@@ -178,6 +178,7 @@ type ProjectsCopy = {
   visit: string
   cruisingNow: string
   foxyAds: string
+  uniconverter: string
 }
 
 export const projectsCopy = {
@@ -186,35 +187,41 @@ export const projectsCopy = {
     visit: 'Visit site',
     cruisingNow: 'A social app for gay, bi, trans, and queer men. Meet people nearby, chat instantly, and explore places and events on a 3D map.',
     foxyAds: 'A classifieds marketplace for buying and selling secondhand goods, vehicles, and property. Post listings for free and contact other users directly.',
+    uniconverter: 'A private multimedia workstation in the browser. Convert and edit video, audio, PDF and image files. Everything runs on your device, so your files are never uploaded.',
   },
   fr: {
     title: ['Projets', 'web'],
     visit: 'Visiter le site',
     cruisingNow: 'Une application sociale pour les hommes gays, bi, trans et queers. Rencontrez des gens près de chez vous, discutez et explorez des lieux et des événements sur une carte 3D.',
     foxyAds: 'Un site de petites annonces pour acheter et vendre des objets d’occasion, des véhicules et des biens immobiliers. Publiez gratuitement et contactez les autres utilisateurs directement.',
+    uniconverter: 'Un atelier multimédia privé dans le navigateur. Convertissez et modifiez vidéos, audio, PDF et images. Tout se fait sur votre appareil, vos fichiers ne sont jamais envoyés.',
   },
   de: {
     title: ['', 'Webprojekte'],
     visit: 'Website besuchen',
     cruisingNow: 'Eine Social-App für schwule, bi, trans und queere Männer. Lernen Sie Menschen in Ihrer Nähe kennen, chatten Sie und entdecken Sie Orte und Veranstaltungen auf einer 3D-Karte.',
     foxyAds: 'Ein Kleinanzeigenportal für gebrauchte Artikel, Fahrzeuge und Immobilien. Geben Sie kostenlos Anzeigen auf und nehmen Sie direkt Kontakt zu anderen Nutzern auf.',
+    uniconverter: 'Eine private Multimedia-Werkstatt im Browser. Videos, Audio, PDFs und Bilder umwandeln und bearbeiten. Alles läuft auf Ihrem Gerät, Ihre Dateien werden nie hochgeladen.',
   },
   it: {
     title: ['Progetti', 'web'],
     visit: 'Visita il sito',
     cruisingNow: 'Un’app social per uomini gay, bi, trans e queer. Conosci persone nelle vicinanze, chatta in tempo reale ed esplora luoghi ed eventi su una mappa 3D.',
     foxyAds: 'Una piattaforma di annunci per comprare e vendere articoli usati, veicoli e immobili. Pubblica gratis e contatta direttamente gli altri utenti.',
+    uniconverter: 'Una postazione multimediale privata nel browser. Converti e modifica video, audio, PDF e immagini. Tutto avviene sul tuo dispositivo e i file non vengono mai caricati.',
   },
   pt: {
     title: ['Projetos', 'web'],
     visit: 'Visitar site',
     cruisingNow: 'Um app social para homens gays, bi, trans e queer. Conheça gente perto de você, converse na hora e explore lugares e eventos em um mapa 3D.',
     foxyAds: 'Uma plataforma de classificados para comprar e vender produtos usados, veículos e imóveis. Publique anúncios grátis e fale diretamente com outros usuários.',
+    uniconverter: 'Uma estação multimídia privada no navegador. Converta e edite vídeos, áudio, PDFs e imagens. Tudo roda no seu dispositivo, e seus arquivos nunca são enviados.',
   },
   es: {
     title: ['Proyectos', 'web'],
     visit: 'Visitar sitio',
     cruisingNow: 'App social para hombres gais, bi, trans y queer. Conoce gente cerca de ti, chatea al instante y explora lugares y eventos en un mapa 3D.',
     foxyAds: 'Plataforma de anuncios clasificados para comprar y vender artículos de segunda mano, vehículos e inmuebles. Publica gratis y contacta directamente con otros usuarios.',
+    uniconverter: 'Estación multimedia privada en el navegador. Convierte y edita vídeo, audio, PDF e imágenes. Todo se procesa en tu dispositivo, así que tus archivos nunca se suben.',
   },
 } satisfies Record<Locale, ProjectsCopy>

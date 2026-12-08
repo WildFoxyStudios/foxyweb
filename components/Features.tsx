@@ -28,6 +28,7 @@ export default function Features({ locale }: { locale: Locale }) {
     { id: 'astra', name: apps['com.wildfoxy.astra'].name, items: projects.astra },
     { id: 'cruising-now', name: 'Cruising Now', items: projects.cruisingNow },
     { id: 'foxy-ads', name: 'Foxy Ads', items: projects.foxyAds },
+    { id: 'uniconverter', name: 'UniConverter', items: projects.uniconverter },
     ...directApps.map(({ id, name }) => ({ id, name, items: inDevelopment[id].features })),
   ]
 

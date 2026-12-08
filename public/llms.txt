@@ -22,7 +22,7 @@
 - **Software Engineer · ServiceFax (United States, Remote):** Python/Django backend services, REST APIs, Celery async pipelines, Cloud Run, AWS, OpenAI risk reporting.
 - **Software Engineer · KODS.ai (Mexico, Remote):** Python/Flask freight monitoring services, MongoDB data modeling, AWS, WhatsApp, Banxico & OpenAI integrations.
 - **Software Engineer · Inergis (Málaga, Spain):** University of Granada (UGR) & University of Málaga (UMA) international mobility & academic web platforms in Python, Django, PostgreSQL, JavaScript.
-- **Founder · WildFoxy Studios:** Shipped production Android apps (11K+ Google Play downloads) and full-stack web platforms ([Foxy Ads](https://foxyads.app), Cruising Now, Foxy Video Downloader, Spin the Bottle, Astra).
+- **Founder · WildFoxy Studios:** Shipped production Android apps (11K+ Google Play downloads) and full-stack web platforms ([Foxy Ads](https://foxyads.app), [UniConverter](https://www.uniconverter.app), Cruising Now, Foxy Video Downloader, Spin the Bottle, Astra).
 
 ## Education & Languages
 - **B.Sc. in Computer Science (Cybernetics):** University of Havana (2021)

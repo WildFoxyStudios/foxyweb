@@ -17,6 +17,12 @@ const projects = [
     url: 'https://foxyads.app/',
     icon: '/projects/foxy-ads.webp',
   },
+  {
+    name: 'UniConverter',
+    descriptionKey: 'uniconverter',
+    url: 'https://www.uniconverter.app/',
+    icon: '/projects/uniconverter.webp',
+  },
 ] as const
 
 export default function WebProjects({ locale }: { locale: Locale }) {
@@ -26,7 +32,7 @@ export default function WebProjects({ locale }: { locale: Locale }) {
     <section id="proyectos" aria-labelledby="web-projects-title" className="site-shell site-section">
       <h2 id="web-projects-title" className="section-heading">{copy.title.filter(Boolean).join(' ')}</h2>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map(({ name, descriptionKey, url, icon }) => (
           <SpotlightCard key={url}>
             <div className="flex items-center gap-3">
