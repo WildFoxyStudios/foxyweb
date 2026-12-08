@@ -74,9 +74,9 @@ type CatalogueCopy = {
 
 export const catalogueCopy: Record<Locale, CatalogueCopy> = {
   en: {
-    titleBefore: 'Our',
+    titleBefore: 'My',
     titleHighlight: 'Apps',
-    intro: 'Explore our Android apps on Google Play.',
+    intro: 'Explore my Android apps on Google Play.',
     loading: 'Updating details from Google Play…',
     error: 'Could not load the latest app details from Google Play.',
     refresh: 'Refresh now',
@@ -102,9 +102,9 @@ export const catalogueCopy: Record<Locale, CatalogueCopy> = {
     },
   },
   fr: {
-    titleBefore: 'Nos',
+    titleBefore: 'Mes',
     titleHighlight: 'applications',
-    intro: 'Découvrez nos applications Android sur Google Play.',
+    intro: 'Découvrez mes applications Android sur Google Play.',
     loading: 'Mise à jour des informations depuis Google Play…',
     error: 'Impossible de récupérer les dernières informations sur Google Play.',
     refresh: 'Actualiser',
@@ -130,9 +130,9 @@ export const catalogueCopy: Record<Locale, CatalogueCopy> = {
     },
   },
   de: {
-    titleBefore: 'Unsere',
+    titleBefore: 'Meine',
     titleHighlight: 'Apps',
-    intro: 'Entdecke unsere Android-Apps auf Google Play.',
+    intro: 'Entdecke meine Android-Apps auf Google Play.',
     loading: 'App-Details von Google Play werden aktualisiert…',
     error: 'Die aktuellen App-Details konnten nicht von Google Play geladen werden.',
     refresh: 'Jetzt aktualisieren',
@@ -158,9 +158,9 @@ export const catalogueCopy: Record<Locale, CatalogueCopy> = {
     },
   },
   it: {
-    titleBefore: 'Le nostre',
+    titleBefore: 'Le mie',
     titleHighlight: 'app',
-    intro: 'Scopri le nostre app Android su Google Play.',
+    intro: 'Scopri le mie app Android su Google Play.',
     loading: 'Aggiornamento delle informazioni da Google Play…',
     error: 'Impossibile caricare le informazioni aggiornate da Google Play.',
     refresh: 'Aggiorna ora',
@@ -186,9 +186,9 @@ export const catalogueCopy: Record<Locale, CatalogueCopy> = {
     },
   },
   pt: {
-    titleBefore: 'Nossos',
+    titleBefore: 'Meus',
     titleHighlight: 'apps',
-    intro: 'Conheça nossos apps para Android no Google Play.',
+    intro: 'Conheça meus apps para Android no Google Play.',
     loading: 'Atualizando informações do Google Play…',
     error: 'Não foi possível carregar as informações atualizadas do Google Play.',
     refresh: 'Atualizar agora',
@@ -214,9 +214,9 @@ export const catalogueCopy: Record<Locale, CatalogueCopy> = {
     },
   },
   es: {
-    titleBefore: 'Nuestras',
+    titleBefore: 'Mis',
     titleHighlight: 'aplicaciones',
-    intro: 'Descubre nuestras apps para Android en Google Play.',
+    intro: 'Descubre mis apps para Android en Google Play.',
     loading: 'Actualizando datos de Google Play…',
     error: 'No se pudieron cargar los datos actualizados de Google Play.',
     refresh: 'Actualizar ahora',

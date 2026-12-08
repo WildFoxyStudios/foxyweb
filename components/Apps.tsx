@@ -45,7 +45,6 @@ export default function Apps({ locale }: { locale: Locale }) {
   const copy = catalogueCopy[locale]
   const direct = directCopy[locale]
   const [results, setResults] = useState<{ locale: Locale; items: Record<string, StoreResult> }>()
-  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const request = useRef<AbortController | null>(null)
   const section = useRef<HTMLElement | null>(null)
 
@@ -53,21 +52,16 @@ export default function Apps({ locale }: { locale: Locale }) {
     request.current?.abort()
     const controller = new AbortController()
     request.current = controller
-    setStatus('loading')
 
     try {
       const response = await fetch(`/api/apps?lang=${locale}`, { signal: controller.signal })
       const data = await response.json()
       if (controller.signal.aborted) return
-      if (!response.ok || !data.ok) {
-        setStatus('error')
-        return
-      }
+      if (!response.ok || !data.ok) return
 
       setResults({ locale, items: data.results })
-      setStatus('idle')
     } catch {
-      if (!controller.signal.aborted) setStatus('error')
+      // Keep showing the built-in details if Google Play is unreachable.
     }
   }, [locale])
 
@@ -118,21 +112,8 @@ export default function Apps({ locale }: { locale: Locale }) {
 
   return (
     <section ref={section} id="apps" aria-labelledby="apps-title" className="site-shell site-section">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div>
-          <h2 id="apps-title" className="section-heading">{copy.titleBefore} {copy.titleHighlight}</h2>
-          <p className="section-intro mt-3">{copy.intro}</p>
-        </div>
-        <div className="flex min-h-11 flex-wrap items-center gap-x-4 text-sm">
-          {status === 'loading' && <span role="status" className="text-site-muted">{copy.loading}</span>}
-          {status === 'error' && <span role="status" className="text-site-error">{copy.error}</span>}
-          {status !== 'loading' && (
-            <button type="button" onClick={loadApps} className="action-link">
-              {copy.refresh}
-            </button>
-          )}
-        </div>
-      </div>
+      <h2 id="apps-title" className="section-heading">{copy.titleBefore} {copy.titleHighlight}</h2>
+      <p className="section-intro mt-3">{copy.intro}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {apps.map((app) => (

@@ -34,7 +34,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           published += 1
           downloads += result.info.minInstalls ?? Number(result.info.installs?.replace(/\D/g, '') || '0')
         }
-        setStats({ downloads, published })
+        if (published > 0) setStats({ downloads, published })
       } catch {
         // Keep the available figures if a refresh fails.
       }
@@ -46,7 +46,7 @@ export default function Hero({ locale }: { locale: Locale }) {
 
   const numberFormat = new Intl.NumberFormat(locale)
   const compactFormat = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 })
-  const downloads = stats?.downloads ? `${compactFormat.format(stats.downloads)}+` : '–'
+  const downloads = stats?.downloads ? `${compactFormat.format(stats.downloads)}+` : undefined
 
   return (
     <section id="inicio" className="site-shell hero-layout">
@@ -73,10 +73,12 @@ export default function Hero({ locale }: { locale: Locale }) {
         </div>
 
         <dl className="mt-8 grid max-w-sm grid-cols-2 gap-x-4 text-sm text-site-muted">
-          <div>
-            <dt>{copy.downloads}</dt>
-            <dd className="font-semibold tabular-nums text-site-ink">{downloads}</dd>
-          </div>
+          {downloads && (
+            <div>
+              <dt>{copy.downloads}</dt>
+              <dd className="font-semibold tabular-nums text-site-ink">{downloads}</dd>
+            </div>
+          )}
           <div>
             <dt>{copy.published}</dt>
             <dd className="font-semibold tabular-nums text-site-ink">{numberFormat.format(stats?.published ?? appsList.length)}</dd>

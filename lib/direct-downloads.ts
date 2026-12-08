@@ -33,7 +33,7 @@ type DirectCopy = {
 export const directCopy: Record<Locale, DirectCopy> = {
   en: {
     title: 'Apps in development',
-    intro: 'Apps we are still building. Install the beta and try them before they reach Google Play.',
+    intro: 'Apps I am still building. Install the beta and try them before they reach Google Play.',
     beta: 'Beta',
     apk: 'Download APK',
     windows: 'Windows',
@@ -107,7 +107,7 @@ export const directCopy: Record<Locale, DirectCopy> = {
   },
   de: {
     title: 'Apps in Entwicklung',
-    intro: 'Apps, an denen wir noch arbeiten. Installiere die Beta und teste sie, bevor sie auf Google Play erscheinen.',
+    intro: 'Apps, an denen ich noch arbeite. Installiere die Beta und teste sie, bevor sie auf Google Play erscheinen.',
     beta: 'Beta',
     apk: 'APK herunterladen',
     windows: 'Windows',
@@ -181,7 +181,7 @@ export const directCopy: Record<Locale, DirectCopy> = {
   },
   pt: {
     title: 'Apps em desenvolvimento',
-    intro: 'Apps que ainda estamos criando. Instale a beta e experimente antes de chegarem ao Google Play.',
+    intro: 'Apps que ainda estou criando. Instale a beta e experimente antes de chegarem ao Google Play.',
     beta: 'Beta',
     apk: 'Baixar APK',
     windows: 'Windows',
@@ -218,7 +218,7 @@ export const directCopy: Record<Locale, DirectCopy> = {
   },
   es: {
     title: 'Apps en desarrollo',
-    intro: 'Apps que todavía estamos creando. Instala la beta y pruébalas antes de que lleguen a Google Play.',
+    intro: 'Apps que todavía estoy creando. Instala la beta y pruébalas antes de que lleguen a Google Play.',
     beta: 'Beta',
     apk: 'Descargar APK',
     windows: 'Windows',

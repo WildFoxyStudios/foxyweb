@@ -294,6 +294,32 @@
     }
   }
 
+  .features-more > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .features-more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .features-more-close,
+  .features-more[open] .features-more-open {
+    display: none;
+  }
+
+  .features-more[open] .features-more-close {
+    display: inline;
+  }
+
+  .features-more-icon {
+    transition: transform 0.25s ease;
+  }
+
+  .features-more[open] .features-more-icon {
+    transform: rotate(180deg);
+  }
+
   .site-section {
     border-top: 1px solid var(--site-line);
     padding-block: clamp(2.5rem, 5vw, 4.5rem);

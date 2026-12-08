@@ -11,40 +11,40 @@ type AboutCopy = {
 
 export const aboutCopy = {
   en: {
-    title: ['About', 'us'],
-    introduction: 'WildFoxy Studios is an independent mobile app studio founded by Sandy Javier Echevarria Montenegro, building useful, accessible tools for Android users.',
-    mission: 'We build apps that solve everyday problems, with a focus on user experience, performance, and privacy. We believe technology should be simple, powerful, and accessible.',
-    founderLink: 'View Sandy Javier Echevarria Montenegro’s portfolio & CV',
+    title: ['About', 'me'],
+    introduction: 'I’m Sandy Javier Echevarria Montenegro, a software engineer. WildFoxy Studios is my independent studio, where I design and build Android apps and web platforms end to end.',
+    mission: 'I build apps that solve everyday problems, with a focus on user experience, performance and privacy. I believe technology should be simple, powerful and accessible.',
+    founderLink: 'View my portfolio & CV',
   },
   fr: {
-    title: ['À propos de', 'nous'],
-    introduction: 'WildFoxy Studios est un studio indépendant fondé par Sandy Javier Echevarria Montenegro, qui développe des outils mobiles utiles et accessibles pour Android.',
-    mission: 'Nous créons des applications qui répondent aux besoins du quotidien en privilégiant l’expérience utilisateur, les performances et la confidentialité. Pour nous, la technologie doit être simple, puissante et accessible.',
-    founderLink: 'Voir le portfolio et le CV de Sandy Javier Echevarria Montenegro',
+    title: ['À propos de', 'moi'],
+    introduction: 'Je suis Sandy Javier Echevarria Montenegro, ingénieur logiciel. WildFoxy Studios est mon studio indépendant, où je conçois et développe de bout en bout des applications Android et des plateformes web.',
+    mission: 'Je crée des applications qui répondent aux besoins du quotidien en privilégiant l’expérience utilisateur, les performances et la confidentialité. Pour moi, la technologie doit être simple, puissante et accessible.',
+    founderLink: 'Voir mon portfolio et mon CV',
   },
   de: {
-    title: ['Über', 'uns'],
-    introduction: 'WildFoxy Studios ist ein unabhängiges, von Sandy Javier Echevarria Montenegro gegründetes Studio für mobile Apps, das nützliche und zugängliche Tools für Android entwickelt.',
-    mission: 'Wir entwickeln Apps für den Alltag und legen Wert auf Benutzerfreundlichkeit, Leistung und Datenschutz. Technologie soll einfach, leistungsstark und für alle zugänglich sein.',
-    founderLink: 'Portfolio & Lebenslauf von Sandy Javier Echevarria Montenegro ansehen',
+    title: ['Über', 'mich'],
+    introduction: 'Ich bin Sandy Javier Echevarria Montenegro, Softwareentwickler. WildFoxy Studios ist mein unabhängiges Studio, in dem ich Android-Apps und Webplattformen von Anfang bis Ende konzipiere und entwickle.',
+    mission: 'Ich entwickle Apps für den Alltag und lege Wert auf Benutzerfreundlichkeit, Leistung und Datenschutz. Technologie soll einfach, leistungsstark und für alle zugänglich sein.',
+    founderLink: 'Mein Portfolio & meinen Lebenslauf ansehen',
   },
   it: {
-    title: ['Chi', 'siamo'],
-    introduction: 'WildFoxy Studios è uno studio indipendente fondato da Sandy Javier Echevarria Montenegro che sviluppa strumenti mobili utili e accessibili per chi usa Android.',
-    mission: 'Creiamo app che risolvono problemi quotidiani, con attenzione all’esperienza utente, alle prestazioni e alla privacy. Crediamo che la tecnologia debba essere semplice, potente e accessibile.',
-    founderLink: 'Vedi il portfolio e il CV di Sandy Javier Echevarria Montenegro',
+    title: ['Chi', 'sono'],
+    introduction: 'Sono Sandy Javier Echevarria Montenegro, ingegnere del software. WildFoxy Studios è il mio studio indipendente, dove progetto e sviluppo dall’inizio alla fine app Android e piattaforme web.',
+    mission: 'Creo app che risolvono problemi quotidiani, con attenzione all’esperienza utente, alle prestazioni e alla privacy. Credo che la tecnologia debba essere semplice, potente e accessibile.',
+    founderLink: 'Vedi il mio portfolio e CV',
   },
   pt: {
-    title: ['Sobre', 'nós'],
-    introduction: 'WildFoxy Studios é um estúdio independente fundado por Sandy Javier Echevarria Montenegro que cria ferramentas móveis úteis e acessíveis para quem usa Android.',
-    mission: 'Criamos apps para resolver problemas do dia a dia, com atenção à experiência do usuário, ao desempenho e à privacidade. Acreditamos que a tecnologia deve ser simples, poderosa e acessível.',
-    founderLink: 'Ver o portfólio e o CV de Sandy Javier Echevarria Montenegro',
+    title: ['Sobre', 'mim'],
+    introduction: 'Sou Sandy Javier Echevarria Montenegro, engenheiro de software. A WildFoxy Studios é o meu estúdio independente, onde projeto e desenvolvo apps Android e plataformas web de ponta a ponta.',
+    mission: 'Crio apps para resolver problemas do dia a dia, com atenção à experiência do usuário, ao desempenho e à privacidade. Acredito que a tecnologia deve ser simples, poderosa e acessível.',
+    founderLink: 'Ver meu portfólio e CV',
   },
   es: {
-    title: ['Sobre', 'nosotros'],
-    introduction: 'WildFoxy Studios es un estudio independiente fundado por Sandy Javier Echevarria Montenegro, enfocado en crear aplicaciones móviles y herramientas web útiles y accesibles.',
-    mission: 'Nuestra misión es desarrollar aplicaciones que resuelvan problemas reales del día a día, con un enfoque en la experiencia del usuario, el rendimiento y la privacidad. Creemos que la tecnología debe ser simple, potente y accesible.',
-    founderLink: 'Ver portafolio y currículum de Sandy Javier Echevarria Montenegro',
+    title: ['Sobre', 'mí'],
+    introduction: 'Soy Sandy Javier Echevarria Montenegro, ingeniero de software. WildFoxy Studios es mi estudio independiente, donde diseño y desarrollo de principio a fin apps Android y plataformas web.',
+    mission: 'Desarrollo aplicaciones que resuelven problemas reales del día a día, con un enfoque en la experiencia de usuario, el rendimiento y la privacidad. Creo que la tecnología debe ser simple, potente y accesible.',
+    founderLink: 'Ver mi portafolio y CV',
   },
 } satisfies Record<Locale, AboutCopy>
 
@@ -64,7 +64,7 @@ export const featuresCopy = {
       ['Fast downloads', 'The multithreaded download engine speeds up your downloads.'],
       ['SD card support', 'Save files directly to external storage to free up space.'],
       ['Built-in player', 'Play downloaded videos in the app using gesture controls.'],
-      ['Security and privacy', 'We do not share data with third parties. Your privacy is our priority.'],
+      ['Security and privacy', 'The app does not share data with third parties. Your privacy comes first.'],
     ],
   },
   fr: {
@@ -77,7 +77,7 @@ export const featuresCopy = {
       ['Téléchargements rapides', 'Le moteur de téléchargement parallèle accélère vos téléchargements.'],
       ['Prise en charge des cartes SD', 'Enregistrez vos fichiers sur un support externe pour libérer de l’espace.'],
       ['Lecteur intégré', 'Lisez les vidéos téléchargées dans l’application grâce aux commandes gestuelles.'],
-      ['Sécurité et confidentialité', 'Nous ne partageons pas vos données avec des tiers. Votre vie privée est notre priorité.'],
+      ['Sécurité et confidentialité', 'L’application ne partage pas vos données avec des tiers. Votre vie privée passe avant tout.'],
     ],
   },
   de: {
@@ -90,7 +90,7 @@ export const featuresCopy = {
       ['Schnelle Downloads', 'Parallele Verbindungen beschleunigen Ihre Downloads.'],
       ['SD-Karten-Unterstützung', 'Speichern Sie Dateien direkt auf einem externen Speicher und schaffen Sie Platz.'],
       ['Integrierter Player', 'Spielen Sie heruntergeladene Videos in der App ab und steuern Sie die Wiedergabe mit Gesten.'],
-      ['Sicherheit und Datenschutz', 'Wir geben keine Daten an Dritte weiter. Ihre Privatsphäre hat für uns Vorrang.'],
+      ['Sicherheit und Datenschutz', 'Die App gibt keine Daten an Dritte weiter. Ihre Privatsphäre hat Vorrang.'],
     ],
   },
   it: {
@@ -103,7 +103,7 @@ export const featuresCopy = {
       ['Download rapidi', 'Il motore di download multithread accelera lo scaricamento dei file.'],
       ['Supporto per schede SD', 'Salva i file direttamente su una memoria esterna per liberare spazio.'],
       ['Lettore integrato', 'Guarda i video scaricati nell’app con i comandi gestuali.'],
-      ['Sicurezza e privacy', 'Non condividiamo dati con terze parti. La tua privacy è la nostra priorità.'],
+      ['Sicurezza e privacy', 'L’app non condivide dati con terze parti. La tua privacy viene prima di tutto.'],
     ],
   },
   pt: {
@@ -116,7 +116,7 @@ export const featuresCopy = {
       ['Downloads rápidos', 'O sistema de downloads usa conexões paralelas para acelerar a transferência.'],
       ['Suporte a cartões SD', 'Salve seus arquivos diretamente no armazenamento externo para liberar espaço.'],
       ['Reprodutor integrado', 'Assista aos vídeos baixados no app com controles por gestos.'],
-      ['Segurança e privacidade', 'Não compartilhamos dados com terceiros. Sua privacidade é nossa prioridade.'],
+      ['Segurança e privacidade', 'O app não compartilha dados com terceiros. Sua privacidade vem em primeiro lugar.'],
     ],
   },
   es: {
@@ -129,7 +129,7 @@ export const featuresCopy = {
       ['Descargas rápidas', 'El motor de descarga multihilo acelera la descarga de archivos.'],
       ['Soporte para tarjetas SD', 'Guarda tus archivos directamente en almacenamiento externo para liberar espacio.'],
       ['Reproductor integrado', 'Mira tus vídeos descargados sin salir de la app con controles gestuales.'],
-      ['Seguridad y privacidad', 'No compartimos datos con terceros. Tu privacidad es nuestra prioridad.'],
+      ['Seguridad y privacidad', 'La app no comparte datos con terceros. Tu privacidad es lo primero.'],
     ],
   },
 } satisfies Record<Locale, FeaturesCopy>
@@ -143,33 +143,33 @@ type ContactCopy = {
 export const contactCopy = {
   en: {
     title: 'Contact',
-    introduction: 'Email us for app support, feedback or project inquiries.',
-    replyTime: 'We reply within 24–48 hours.',
+    introduction: 'Email me for app support, feedback, projects or job opportunities.',
+    replyTime: 'I reply within 24–48 hours.',
   },
   fr: {
     title: 'Contact',
-    introduction: 'Écrivez-nous pour obtenir de l’aide, partager vos suggestions ou discuter d’un projet.',
-    replyTime: 'Nous répondons sous 24 à 48 heures.',
+    introduction: 'Écrivez-moi pour obtenir de l’aide, partager vos suggestions ou discuter d’un projet ou d’une offre d’emploi.',
+    replyTime: 'Je réponds sous 24 à 48 heures.',
   },
   de: {
     title: 'Kontakt',
-    introduction: 'Schreib uns bei Fragen zu unseren Apps, für Feedback oder für Projektanfragen.',
-    replyTime: 'Wir antworten innerhalb von 24 bis 48 Stunden.',
+    introduction: 'Schreib mir bei Fragen zu meinen Apps, für Feedback, Projekt- oder Jobanfragen.',
+    replyTime: 'Ich antworte innerhalb von 24 bis 48 Stunden.',
   },
   it: {
     title: 'Contatti',
-    introduction: 'Scrivici per assistenza con le app, suggerimenti o richieste sui progetti.',
-    replyTime: 'Rispondiamo entro 24–48 ore.',
+    introduction: 'Scrivimi per assistenza con le app, suggerimenti, progetti od opportunità di lavoro.',
+    replyTime: 'Rispondo entro 24–48 ore.',
   },
   pt: {
     title: 'Contato',
-    introduction: 'Escreva para a gente se precisar de suporte, quiser dar sugestões ou conversar sobre um projeto.',
-    replyTime: 'Respondemos em até 48 horas.',
+    introduction: 'Escreva para mim se precisar de suporte, quiser dar sugestões ou conversar sobre um projeto ou uma vaga.',
+    replyTime: 'Respondo em até 48 horas.',
   },
   es: {
     title: 'Contacto',
-    introduction: 'Escríbenos si necesitas ayuda con una app, quieres compartir una sugerencia o hablar de un proyecto.',
-    replyTime: 'Respondemos en 24–48 horas.',
+    introduction: 'Escríbeme si necesitas ayuda con una app, quieres compartir una sugerencia o hablar de un proyecto o una oferta de trabajo.',
+    replyTime: 'Respondo en 24–48 horas.',
   },
 } satisfies Record<Locale, ContactCopy>
 
